@@ -1150,6 +1150,57 @@ h1 {
   color: var(--muted);
 }
 
+.stat-zero {
+  color: var(--orange);
+}
+
+.example-heading,
+.glossary-heading {
+  margin: 30px 0 12px;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.fact-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.fact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--white);
+  color: #465860;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.fact-chip svg {
+  width: 13px;
+  height: 13px;
+  color: var(--teal);
+  flex: 0 0 13px;
+}
+
+.fact-chip.warn {
+  border-color: rgba(229, 160, 75, 0.55);
+  background: var(--orange-soft);
+  color: #7a5727;
+}
+
+.fact-chip.warn svg {
+  color: #a96b1f;
+}
+
 /* ---------- Legend ---------- */
 
 .legend {
@@ -1367,8 +1418,8 @@ h1 {
 
 .scenario-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-  gap: 22px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
   align-items: start;
 }
 
@@ -1497,9 +1548,9 @@ h1 {
 }
 
 .decision-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
 }
 
 .decision-card {
@@ -1511,7 +1562,7 @@ h1 {
 
 .decision-head {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) auto;
+  grid-template-columns: 40px minmax(0, 1fr);
   gap: 12px;
   align-items: start;
 }
@@ -1691,7 +1742,7 @@ h1 {
 .status-col li {
   position: relative;
   padding-left: 12px;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.45;
   color: #4a5b63;
 }
@@ -1866,6 +1917,18 @@ h1 {
 
 /* ---------- Responsive ---------- */
 
+@media (min-width: 1100px) {
+  .decision-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .decision-group .decision-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 5px);
+    justify-self: center;
+  }
+}
+
 @media (max-width: 1080px) {
   .hero {
     gap: 36px;
@@ -1898,6 +1961,14 @@ h1 {
   .diagram-topbar .hint::after {
     content: "Swipe to see the full diagram →";
     font-size: 10px;
+  }
+
+  .scenario-panel::before {
+    content: "Swipe example →";
+    display: block;
+    margin-bottom: 6px;
+    font-size: 10px;
+    color: var(--muted);
   }
 
   .hero-panel {

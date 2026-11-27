@@ -8,15 +8,15 @@ The guide is written for a business owner, not for engineers. It avoids technica
 
 1. **The whole business at a glance** — one ecosystem map connecting people, the online shop, the staff dashboard, orders, stock, production, delivery, payments, accounting, reports and outside services.
 2. **How selling works** — guest, business-customer and staff-created journeys, plus the payment options that are actually available.
-3. **Order management** — the five-step order flow, who acts at each step, automatic cancellation and what happens when an order is cancelled.
+3. **How an order moves** — the five-step order flow, who acts at each step, automatic cancellation and what happens when an order is cancelled.
 4. **Purchasing and inventory** — supplier → purchase order → receiving → warehouse → batch → sale or production; FIFO, expiry, stock locations, transfers, low-stock alerts and supplier balances.
 5. **Manufacturing** — recipe → production order → manufacturing → finished goods → close-out; waste, batch cost and manufacturer payables.
 6. **Money and accounting** — who pays, who receives, who owes, what gets recorded; five worked examples covering cash, account sales, returns, suppliers/manufacturers and VAT.
 7. **Employees and responsibilities** — the seven roles and the approval map.
-8. **Owner decisions** — the 15 owner questions, each shown as Today → What needs attention → What you need to decide. No answers are suggested.
-9. **Status and glossary** — what works, what is switched off, what is missing, what needs fixing and what needs a decision, plus a visual glossary.
+8. **Owner decisions** — the 15 questions, each shown as **Today → Gap → Decide**. No answers are suggested.
+9. **Status and glossary** — a compact board for what works, is switched off, is missing or needs fixing, plus one-line definitions.
 
-Every diagram has an optional “Read the diagram in words” explanation. The diagrams are the primary content.
+Each section is built around one large diagram, with only short labels, key-rule chips and a one-line caption. There are no long report paragraphs or expandable essays.
 
 ## Files
 
@@ -48,9 +48,9 @@ Then visit `http://localhost:8000/`.
 
 Prepared from the internal **System Review** and **Engineer notes** for Ahoy Sauce Company, reviewed 23–24 November 2026. The Decision and Customer notes columns were checked on 27 November 2026 and were blank, so the guide states that no owner decisions have been recorded yet.
 
-The Engineer notes are evidence from a code and documentation snapshot, not proof of live production behaviour. The website says this where relevant.
+The Engineer notes are evidence from a code and documentation snapshot, not proof of live production behaviour. The snapshot and check dates are shown in the hero and footer.
 
-The reviewer’s 194-row table (47 features and 147 rules) is the source for the feature and rule counts. A separate verification table in the Engineer notes records an older audit count of 45 features, 146 rules and 191 rows; this guide uses the current 47/147 table and does not repeat the older audit count.
+The reviewer’s 194-row table (47 features and 147 rules) is the source for the feature and rule counts. A separate verification table in the Engineer notes records an older audit count of 45 features, 146 rules and 191 rows; the website uses the current 47/147 table. The older count is recorded here only.
 
 ## Confidentiality
 
