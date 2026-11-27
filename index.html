@@ -1,0 +1,2725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahoy Sauce Company — Visual Business Guide</title>
+  <meta name="description" content="A visual guide to how Ahoy Sauce Company works: customers, orders, stock, production, money, people and the decisions the owner needs to make.">
+  <meta name="theme-color" content="#F7F6F2">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>.scenario-panel[hidden]{display:block!important}</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the guide</a>
+
+  <!-- Shared icon and arrow definitions -->
+  <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <marker id="arrowTeal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L8,4 L0,8 z" fill="#3E796D"></path>
+      </marker>
+      <marker id="arrowOrange" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L8,4 L0,8 z" fill="#E5A04B"></path>
+      </marker>
+      <marker id="arrowGrey" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L8,4 L0,8 z" fill="#8C9A94"></path>
+      </marker>
+      <marker id="arrowRed" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L8,4 L0,8 z" fill="#B4483C"></path>
+      </marker>
+
+      <symbol id="i-anchor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="5" r="2.2"></circle>
+        <path d="M12 7.2V21"></path>
+        <path d="M8 11h8"></path>
+        <path d="M4.5 15.5c0 3.1 3.3 5.5 7.5 5.5s7.5-2.4 7.5-5.5"></path>
+        <path d="M4.5 15.5H7M19.5 15.5H17"></path>
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12h15"></path><path d="M14 6l6 6-6 6"></path>
+      </symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20V4"></path><path d="M6 10l6-6 6 6"></path>
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="3.2"></circle>
+        <path d="M5 20c.6-3.4 3.4-5.3 7-5.3s6.4 1.9 7 5.3"></path>
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="8" r="2.8"></circle>
+        <path d="M3.5 19c.5-3 2.8-4.6 5.5-4.6s5 1.6 5.5 4.6"></path>
+        <path d="M16 5.5a2.7 2.7 0 0 1 0 5.2M17.5 14.7c2 .4 3.2 1.8 3.5 4.3"></path>
+      </symbol>
+      <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 10v9h16v-9"></path>
+        <path d="M3 10l2-5h14l2 5"></path>
+        <path d="M3 10c0 1.2 1 2 2.2 2s2.2-.8 2.2-2c0 1.2 1 2 2.2 2s2.2-.8 2.2-2c0 1.2 1 2 2.2 2s2.2-.8 2.2-2c0 1.2 1 2 2.2 2S21 11.2 21 10"></path>
+        <path d="M9 19v-4h6v4"></path>
+      </symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 4h2l2.4 10.2a1.5 1.5 0 0 0 1.5 1.2h7.6a1.5 1.5 0 0 0 1.5-1.1L20 8H6"></path>
+        <circle cx="9" cy="19" r="1.2"></circle><circle cx="17" cy="19" r="1.2"></circle>
+      </symbol>
+      <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 7.5L12 3l8 4.5v9L12 21l-8-4.5z"></path>
+        <path d="M4 7.5l8 4.5 8-4.5M12 12v9"></path>
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l9 5-9 5-9-5z"></path>
+        <path d="M3 12l9 5 9-5M3 16l9 5 9-5"></path>
+      </symbol>
+      <symbol id="i-factory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 21V9l6 3V9l6 3V4h3v17z"></path>
+        <path d="M7 17h1M11 17h1M15 17h1M3 21h18"></path>
+      </symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 6h11v11H3z"></path>
+        <path d="M14 10h4l3 3v4h-7z"></path>
+        <circle cx="7" cy="19" r="1.6"></circle><circle cx="17" cy="19" r="1.6"></circle>
+      </symbol>
+      <symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="9" cy="6.5" rx="5.5" ry="2.5"></ellipse>
+        <path d="M3.5 6.5v4c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5v-4"></path>
+        <path d="M3.5 10.5v4c0 1.4 2.5 2.5 5.5 2.5 1.2 0 2.3-.2 3.2-.5"></path>
+        <ellipse cx="16" cy="15" rx="4.5" ry="2"></ellipse>
+        <path d="M11.5 15v3.5c0 1.1 2 2 4.5 2s4.5-.9 4.5-2V15"></path>
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"></path>
+        <path d="M4 5.5v16M8 7h8M8 11h6"></path>
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 20V4M4 20h16"></path>
+        <path d="M8 16v-5M12 16V7M16 16v-3M20 16V9"></path>
+      </symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 20l1.6-4.4A7.5 7.5 0 1 1 20 11.5z"></path>
+        <path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"></path>
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"></path>
+        <circle cx="12" cy="10" r="2.5"></circle>
+      </symbol>
+      <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+        <path d="M3 9h18M7 15h3"></path>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12.5l5 5L20 6.5"></path>
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3L22 20H2z"></path>
+        <path d="M12 9v5M12 17h.01"></path>
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="8.5"></circle>
+        <path d="M12 7v5l3.5 2"></path>
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6z"></path>
+        <path d="M9 12l2 2 4-4"></path>
+      </symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12V4h8l10 10-8 8z"></path>
+        <circle cx="8" cy="8" r="1.4"></circle>
+      </symbol>
+      <symbol id="i-percent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 5L5 19"></path>
+        <circle cx="7.5" cy="7.5" r="2.5"></circle>
+        <circle cx="16.5" cy="16.5" r="2.5"></circle>
+      </symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path>
+        <path d="M9 8h6M9 12h6M9 16h4"></path>
+      </symbol>
+      <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v18M6 6h12M5 6l-3 6h6zM19 6l-3 6h6zM8 21h8"></path>
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 5v14M16 5v14"></path>
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 4v16M4 12h16"></path>
+      </symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14.5 6.5a4 4 0 0 0-5.4 5.1L3 17.7V21h3.3l6.1-6.1a4 4 0 0 0 5.1-5.4l-2.5 2.5-2.1-2.1z"></path>
+      </symbol>
+      <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M9.5 9a2.6 2.6 0 1 1 3.4 2.5c-.9.4-1 1-1 1.8M12 17h.01"></path>
+      </symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v5h5M9 12h6M9 16h6"></path>
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 11a8 8 0 0 0-14-4L3 10"></path>
+        <path d="M3 4v6h6M4 13a8 8 0 0 0 14 4l3-3"></path>
+        <path d="M21 20v-6h-6"></path>
+      </symbol>
+      <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="6" cy="5" r="2"></circle><circle cx="18" cy="19" r="2"></circle>
+        <path d="M8 5h6a4 4 0 0 1 0 8H9a4 4 0 0 0 0 8h7"></path>
+      </symbol>
+      <symbol id="i-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-5 9 5M4 9h16M5 9v9M9 9v9M15 9v9M19 9v9M3 21h18"></path>
+      </symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+        <path d="M3 9h18M8 3v4M16 3v4"></path>
+      </symbol>
+      <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7L11.5 7"></path>
+        <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"></path>
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"></path>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Ahoy Sauce Company business guide home">
+        <span class="brand-mark"><svg aria-hidden="true"><use href="#i-anchor"></use></svg></span>
+        <span class="brand-text">
+          <span class="brand-name">Ahoy</span>
+          <span class="brand-sub">Sauce Company · Business guide</span>
+        </span>
+      </a>
+      <div class="header-meta">
+        <span class="header-badge"><span class="dot"></span>15 owner decisions open</span>
+        <span>Review snapshot · 23–24 Nov 2026</span>
+      </div>
+    </div>
+    <nav class="section-nav" aria-label="Guide sections">
+      <ul>
+        <li><a href="#at-a-glance"><span class="nav-num">01</span>At a glance</a></li>
+        <li><a href="#selling"><span class="nav-num">02</span>How selling works</a></li>
+        <li><a href="#orders"><span class="nav-num">03</span>Order management</a></li>
+        <li><a href="#stock"><span class="nav-num">04</span>Purchasing &amp; stock</a></li>
+        <li><a href="#production"><span class="nav-num">05</span>Manufacturing</a></li>
+        <li><a href="#money"><span class="nav-num">06</span>Money &amp; accounting</a></li>
+        <li><a href="#team"><span class="nav-num">07</span>Employees</a></li>
+        <li><a href="#decisions"><span class="nav-num">08</span>Owner decisions</a></li>
+        <li><a href="#status"><span class="nav-num">09</span>Status &amp; glossary</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div>
+        <span class="eyebrow">Business guide · November 2026</span>
+        <h1 id="hero-title">See how the whole business fits together.</h1>
+        <p class="hero-lede">A visual guide to customers, orders, stock, production, money and people — built for the owner’s decisions, not technical reading.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#at-a-glance">
+            Start with the big picture
+            <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </a>
+          <a class="btn btn-secondary" href="#decisions">
+            Jump to the 15 decisions
+            <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-labelledby="reading-key-title">
+        <h2 class="panel-title" id="reading-key-title">How to read this guide</h2>
+        <p class="panel-sub">Every section starts with a diagram, then offers a short explanation you can open only if you need it.</p>
+        <div class="reading-key">
+          <div class="key-row"><span class="key-line" aria-hidden="true"></span><span><strong>Solid line</strong> — work, stock or information moves this way.</span></div>
+          <div class="key-row"><span class="key-line dashed" aria-hidden="true"></span><span><strong>Dashed line</strong> — built but not available, or outside the system.</span></div>
+          <div class="key-row"><span class="key-shape decision" aria-hidden="true"></span><span><strong>Orange diamond</strong> — a branch, warning or owner decision.</span></div>
+          <div class="key-row"><span class="key-shape" aria-hidden="true"></span><span><strong>White box</strong> — a part of the business. <strong>Grey box</strong> — switched off.</span></div>
+        </div>
+        <div class="snapshot">
+          <span><strong>Source:</strong> System Review + Engineer notes</span>
+          <span><strong>Checked:</strong> 27 Nov 2026</span>
+          <span><strong>Currency:</strong> EGP</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="stat-strip" aria-label="Guide totals">
+      <div class="stat-strip-inner">
+        <div class="stat"><span class="stat-num">47</span><span class="stat-label">features reviewed</span><span class="stat-note">47 of 194 review rows</span></div>
+        <div class="stat"><span class="stat-num">147</span><span class="stat-label">exact business rules</span><span class="stat-note">147 of 194 review rows</span></div>
+        <div class="stat"><span class="stat-num">15</span><span class="stat-label">owner decisions</span><span class="stat-note">promises, money, tax, privacy</span></div>
+        <div class="stat"><span class="stat-num">0</span><span class="stat-label">decisions recorded</span><span class="stat-note">Decision and Customer notes are blank</span></div>
+      </div>
+    </section>
+
+    <!-- 01 — AT A GLANCE -->
+    <section class="guide-section" id="at-a-glance" aria-labelledby="glance-title">
+      <div class="section-head">
+        <div class="section-index">01</div>
+        <div>
+          <h2 id="glance-title">The whole business at a glance</h2>
+          <p class="section-lede">Two front doors, one shared business. Customers use the online shop; staff use the dashboard. Both feed the same orders, stock, money and books. Suppliers, manufacturers and services plug in from outside.</p>
+          <span class="section-aside"><svg aria-hidden="true"><use href="#i-route"></use></svg>Follow the labels, not the number of lines</span>
+        </div>
+      </div>
+
+      <div class="diagram-card">
+        <div class="diagram-topbar">
+          <span class="diagram-label">Business ecosystem</span>
+          <span class="hint">Read left to right, then follow the loops</span>
+        </div>
+        <div class="diagram-scroll wide">
+          <svg class="diagram" viewBox="0 0 1480 1080" role="img" aria-labelledby="ecoTitle ecoDesc">
+            <title id="ecoTitle">How the whole Ahoy business connects</title>
+            <desc id="ecoDesc">Customers, staff and the owner use an online shop and a staff dashboard. Both lead to one shared set of products, orders, inventory, manufacturing, delivery and payments. Accounting and reports record the results. Suppliers and manufacturers feed stock and production; WhatsApp sends order updates; Paymob card payment is built but switched off; maps are used for the delivery address pin.</desc>
+
+            <rect class="bg" width="1480" height="1080" rx="18"></rect>
+
+            <!-- People band -->
+            <text class="t-cap" x="64" y="56">People</text>
+            <line class="rule" x1="130" y1="52" x2="1416" y2="52"></line>
+
+            <g>
+              <rect class="node" x="64" y="78" width="320" height="104" rx="11"></rect>
+              <circle cx="102" cy="130" r="21" fill="#E7EFEC"></circle>
+              <use href="#i-user" x="91" y="119" width="22" height="22" class="icon"></use>
+              <text class="t" x="136" y="121">Customer</text>
+              <text class="t-sm" x="136" y="143">buys and tracks the order</text>
+              <text class="t-xs" x="136" y="162">guest checkout, no account needed</text>
+            </g>
+
+            <g>
+              <rect class="node" x="480" y="78" width="320" height="104" rx="11"></rect>
+              <circle cx="518" cy="130" r="21" fill="#E7EFEC"></circle>
+              <use href="#i-users" x="507" y="119" width="22" height="22" class="icon"></use>
+              <text class="t" x="552" y="121">Employees</text>
+              <text class="t-sm" x="552" y="143">confirm, pack, sell and keep stock</text>
+              <text class="t-xs" x="552" y="162">seven roles, one dashboard</text>
+            </g>
+
+            <g>
+              <rect class="node" x="896" y="78" width="320" height="104" rx="11"></rect>
+              <circle cx="934" cy="130" r="21" fill="#E7EFEC"></circle>
+              <use href="#i-shield" x="923" y="119" width="22" height="22" class="icon"></use>
+              <text class="t" x="968" y="121">Owner</text>
+              <text class="t-sm" x="968" y="143">sets the rules and reviews reports</text>
+              <text class="t-xs" x="968" y="162">uses the dashboard and reports</text>
+            </g>
+
+            <!-- People to front doors -->
+            <path class="arrow" d="M224 182 V250"></path>
+            <text class="t-xs t-halo" x="234" y="220">visits</text>
+            <path class="arrow" d="M640 182 V250"></path>
+            <path class="arrow" d="M1056 182 L860 250"></path>
+            <text class="t-xs t-halo" x="940" y="218">reviews</text>
+
+            <!-- Front doors -->
+            <g>
+              <rect class="node" x="64" y="250" width="400" height="132" rx="12"></rect>
+              <text class="t-lg" x="88" y="284">Online shop</text>
+              <text class="t-sm" x="88" y="307">browse → cart → checkout → track</text>
+              <text class="t-xs" x="88" y="326">guest checkout · 14% VAT · 90 EGP delivery</text>
+              <rect class="pill" x="88" y="341" width="190" height="26" rx="13"></rect>
+              <use href="#i-pin" x="98" y="347" width="14" height="14" class="icon"></use>
+              <text class="t-xs" x="118" y="359">Maps: delivery address pin</text>
+            </g>
+
+            <g>
+              <rect class="node" x="480" y="250" width="420" height="132" rx="12"></rect>
+              <text class="t-lg" x="504" y="284">Staff dashboard</text>
+              <text class="t-sm" x="504" y="307">orders · stock · production · money</text>
+              <text class="t-xs" x="504" y="326">the control surface for all seven roles</text>
+              <rect class="pill-teal" x="504" y="341" width="238" height="26" rx="13"></rect>
+              <use href="#i-chart" x="514" y="347" width="14" height="14" class="icon"></use>
+              <text class="t-xs" x="534" y="359">the owner sees reports here too</text>
+            </g>
+
+            <g>
+              <rect class="node-ext" x="940" y="250" width="260" height="132" rx="12"></rect>
+              <text class="t-lg" x="964" y="284">WhatsApp</text>
+              <text class="t-sm" x="964" y="307">order updates and confirm buttons</text>
+              <text class="t-xs" x="964" y="326">customer replies Confirm / Cancel</text>
+              <rect class="pill" x="964" y="341" width="180" height="26" rx="13"></rect>
+              <use href="#i-chat" x="974" y="347" width="14" height="14" class="icon"></use>
+              <text class="t-xs" x="994" y="359">live sending needs setup</text>
+            </g>
+
+            <g>
+              <rect class="zone-soft" x="1228" y="250" width="188" height="132" rx="12"></rect>
+              <text class="t-sm" x="1248" y="282">One shared set of</text>
+              <text class="t-sm" x="1248" y="301">orders, stock,</text>
+              <text class="t-sm" x="1248" y="320">money and books.</text>
+              <text class="t-xs" x="1248" y="345">Built does not always</text>
+              <text class="t-xs" x="1248" y="361">mean available.</text>
+            </g>
+
+            <!-- Front doors into the core -->
+            <path class="arrow" d="M264 382 V493"></path>
+            <text class="t-xs t-halo" x="274" y="416">catalogue</text>
+            <path class="arrow" d="M430 382 L600 493"></path>
+            <text class="t-xs t-halo" x="500" y="408">new order</text>
+            <path class="arrow" d="M760 382 V493"></path>
+            <text class="t-xs t-halo" x="770" y="424">staff manage</text>
+
+            <!-- Orders to WhatsApp, routed above Payments -->
+            <path class="arrow" d="M780 500 V430 H910 V342 H940"></path>
+            <text class="t-xs t-halo" x="918" y="404">updates</text>
+
+            <!-- Core engine -->
+            <rect class="zone" x="48" y="440" width="1140" height="390" rx="14"></rect>
+            <text class="t-cap" x="76" y="470">The business behind both doors</text>
+            <line class="rule" x1="76" y1="480" x2="1160" y2="480"></line>
+
+            <g>
+              <rect class="node-soft" x="80" y="495" width="330" height="94" rx="10"></rect>
+              <text class="t" x="100" y="525">Products &amp; prices</text>
+              <text class="t-sm" x="100" y="548">catalogue, price lists, photos</text>
+              <text class="t-xs" x="100" y="568">what each customer is shown</text>
+            </g>
+
+            <g>
+              <rect class="node" x="450" y="495" width="330" height="94" rx="10"></rect>
+              <text class="t" x="470" y="525">Orders</text>
+              <text class="t-sm" x="470" y="548">confirm, pack, track</text>
+              <text class="t-xs" x="470" y="568">cash, on-account, or card (off)</text>
+            </g>
+
+            <g>
+              <rect class="node" x="820" y="495" width="330" height="94" rx="10"></rect>
+              <text class="t" x="840" y="525">Payments &amp; credit</text>
+              <text class="t-sm" x="840" y="548">cash, account, refunds</text>
+              <text class="t-xs" x="840" y="568">credit notes and limits</text>
+            </g>
+
+            <g>
+              <rect class="node" x="80" y="620" width="330" height="94" rx="10"></rect>
+              <text class="t" x="100" y="650">Inventory &amp; batches</text>
+              <text class="t-sm" x="100" y="673">warehouse, trunks, factory</text>
+              <text class="t-xs" x="100" y="693">FIFO, expiry, low-stock alerts</text>
+            </g>
+
+            <g>
+              <rect class="node" x="450" y="620" width="330" height="94" rx="10"></rect>
+              <text class="t" x="470" y="650">Manufacturing</text>
+              <text class="t-sm" x="470" y="673">recipes, production orders</text>
+              <text class="t-xs" x="470" y="693">waste, cost, close-out</text>
+            </g>
+
+            <g>
+              <rect class="node" x="820" y="620" width="330" height="94" rx="10"></rect>
+              <text class="t" x="840" y="650">Delivery</text>
+              <text class="t-sm" x="840" y="673">courier or salesperson</text>
+              <text class="t-xs" x="840" y="693">flat 90 EGP anywhere in Egypt</text>
+            </g>
+
+            <!-- Internal core links -->
+            <path class="arrow" d="M410 542 H450"></path>
+            <path class="arrow" d="M780 542 H820"></path>
+            <text class="t-xs t-halo" x="790" y="531">sale</text>
+            <path class="arrow" d="M615 589 V620"></path>
+            <text class="t-xs t-halo" x="625" y="608">stock</text>
+            <path class="arrow" d="M410 666 H450"></path>
+            <text class="t-xs t-halo" x="412" y="657">materials</text>
+            <path class="arrow" d="M450 690 H410"></path>
+            <text class="t-xs t-halo" x="392" y="706">finished</text>
+            <path class="arrow" d="M780 580 L900 620"></path>
+            <text class="t-xs t-halo" x="835" y="600">packed</text>
+            <path class="arrow" d="M985 620 V589"></path>
+            <text class="t-xs t-halo" x="996" y="607">cash</text>
+
+            <!-- Records -->
+            <g>
+              <rect class="node" x="520" y="800" width="400" height="100" rx="11"></rect>
+              <text class="t-lg" x="544" y="833">Accounting &amp; books</text>
+              <text class="t-sm" x="544" y="855">automatic entries from sales, purchases,</text>
+              <text class="t-sm" x="544" y="873">payments, production, returns and samples</text>
+            </g>
+
+            <g>
+              <rect class="node" x="980" y="800" width="340" height="100" rx="11"></rect>
+              <text class="t-lg" x="1004" y="833">Reports</text>
+              <text class="t-sm" x="1004" y="855">sales, stock, production, field activity,</text>
+              <text class="t-sm" x="1004" y="873">trial balance, profit, AR and AP aging</text>
+            </g>
+
+            <path class="arrow" d="M1150 542 H1180 V770 H880 V800"></path>
+            <text class="t-xs t-halo" x="1030" y="760">records</text>
+            <path class="arrow" d="M920 850 H980"></path>
+
+            <!-- Owner view loop -->
+            <path class="arrow-soft" d="M1320 850 H1450 V130 H1216" style="stroke-dasharray:4 5"></path>
+            <text class="t-xs t-halo" x="1459" y="490" transform="rotate(90 1459 490)">owner view</text>
+
+            <!-- Outside partners -->
+            <g>
+              <rect class="node-ext" x="80" y="940" width="320" height="100" rx="11"></rect>
+              <text class="t" x="104" y="972">Suppliers</text>
+              <text class="t-sm" x="104" y="994">goods and purchase VAT</text>
+              <text class="t-xs" x="104" y="1013">receiving raises what you owe</text>
+            </g>
+
+            <g>
+              <rect class="node-ext" x="450" y="940" width="320" height="100" rx="11"></rect>
+              <text class="t" x="474" y="972">Manufacturers</text>
+              <text class="t-sm" x="474" y="994">production service and fee</text>
+              <text class="t-xs" x="474" y="1013">close-out adds VAT and charges</text>
+            </g>
+
+            <g>
+              <rect class="node-ext" x="820" y="940" width="320" height="100" rx="11"></rect>
+              <text class="t" x="844" y="972">Paymob</text>
+              <text class="t-sm" x="844" y="994">card payments</text>
+              <text class="t-xs" x="844" y="1013">built, but switched off today</text>
+            </g>
+
+            <g>
+              <rect class="zone-soft" x="1180" y="940" width="236" height="100" rx="11"></rect>
+              <text class="t-sm" x="1200" y="972">One guide, one rule:</text>
+              <text class="t-xs" x="1200" y="994">a feature that is built</text>
+              <text class="t-xs" x="1200" y="1013">is not always a feature</text>
+              <text class="t-xs" x="1200" y="1032">customers can use.</text>
+            </g>
+
+            <path class="arrow" d="M240 940 V714"></path>
+            <text class="t-xs t-halo" x="250" y="884">goods received</text>
+            <path class="arrow" d="M610 940 H480 V760 H610 V714"></path>
+            <text class="t-xs t-halo" x="490" y="930">production</text>
+            <path class="arrow-dash" d="M980 940 V918 H1420 V542 H1150"></path>
+            <text class="t-xs t-halo" x="1050" y="910">card payments, switched off</text>
+
+            <!-- Delivery back to the customer -->
+            <path class="arrow" d="M820 666 H20 V130 H64"></path>
+            <text class="t-xs t-halo" x="31" y="400" transform="rotate(90 31 400)">order delivered</text>
+          </svg>
+        </div>
+        <div class="diagram-caption">
+          <span>People → front doors → one business engine → records. Outside partners and services feed the engine.</span>
+          <span>Solid = active · dashed = outside or switched off</span>
+        </div>
+      </div>
+
+      <details class="explain diagram-help">
+        <summary>What this map is telling you</summary>
+        <div class="explain-body">
+          <p><strong>There is only one business underneath the two front doors.</strong> A website order and a staff-created order become the same kind of order, use the same stock, and post to the same books.</p>
+          <ul>
+            <li><strong>Customers</strong> see the shop, the tracking page and WhatsApp updates. They do not need an account to order.</li>
+            <li><strong>Employees</strong> run the work from the dashboard: confirm and pack orders, take payments, receive stock, produce, and record what happened.</li>
+            <li><strong>The owner</strong> sets the rules and reviews the reports. The dashboard is the window into the whole business.</li>
+            <li><strong>Suppliers</strong> bring goods and purchase VAT. <strong>Manufacturers</strong> provide production and charge a fee plus VAT. Both create money the business owes.</li>
+            <li><strong>Paymob</strong> is connected in the design but has no checkout button today, so customers cannot pay by card. <strong>WhatsApp</strong> sends order messages; <strong>maps</strong> help pin the delivery address.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- 02 — SELLING -->
+    <section class="guide-section" id="selling" aria-labelledby="selling-title">
+      <div class="section-head">
+        <div class="section-index">02</div>
+        <div>
+          <h2 id="selling-title">How selling works</h2>
+          <p class="section-lede">Three routes lead to an order: a guest on the website, a business customer with an account, or a staff-created order. They share the same checkout rules but start and pay differently.</p>
+        </div>
+      </div>
+      <div class="diagram-card">
+        <div class="diagram-topbar">
+          <span class="diagram-label">Three ways to buy</span>
+          <span class="hint">Same order steps after checkout</span>
+        </div>
+        <div class="diagram-scroll wide">
+          <svg class="diagram" viewBox="0 0 1480 720" role="img" aria-labelledby="sellTitle sellDesc">
+            <title id="sellTitle">Customer journeys for guest, business and staff-created orders</title>
+            <desc id="sellDesc">A guest browses the website, adds to cart, checks out with cash on delivery and waits for confirmation. A business customer is served by a salesperson who creates a cash or on-account order that starts confirmed. A staff-created phone or counter order also starts confirmed. Card payment is built but not offered.</desc>
+
+            <rect class="bg" width="1480" height="720" rx="18"></rect>
+
+            <!-- Lane 1 -->
+            <rect class="zone-soft" x="20" y="80" width="1440" height="170" rx="12"></rect>
+            <text class="t-cap" x="40" y="112">Guest</text>
+            <text class="t-sm" x="40" y="134">Online shop</text>
+            <text class="t-xs" x="40" y="152">cash on delivery</text>
+            <use href="#i-user" x="40" y="168" width="22" height="22" class="icon"></use>
+
+            <g>
+              <rect class="node" x="180" y="112" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="194" y="140">Browse</text>
+              <text class="t-note" x="194" y="159">products &amp; prices</text>
+              <text class="t-note" x="194" y="174">photos, stock badge</text>
+            </g>
+            <path class="arrow" d="M320 164 H338"></path>
+            <g>
+              <rect class="node" x="338" y="112" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="352" y="140">Add to cart</text>
+              <text class="t-note" x="352" y="159">kept for 30 days</text>
+              <text class="t-note" x="352" y="174">price checked again</text>
+            </g>
+            <path class="arrow" d="M478 164 H496"></path>
+            <g>
+              <rect class="node" x="496" y="112" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="510" y="140">Checkout</text>
+              <text class="t-note" x="510" y="159">name, phone, address</text>
+              <text class="t-note" x="510" y="174">map pin, delivery day</text>
+            </g>
+            <path class="arrow" d="M636 164 H654"></path>
+            <g>
+              <rect class="node-orange" x="654" y="112" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="668" y="138">Waiting for</text>
+              <text class="t-step" x="668" y="153">confirmation</text>
+              <text class="t-note" x="668" y="176">3-day window</text>
+              <text class="t-note" x="668" y="191">reminder in last day</text>
+            </g>
+            <path class="arrow" d="M794 164 H812"></path>
+            <g>
+              <rect class="node" x="812" y="112" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="826" y="140">Confirm</text>
+              <text class="t-note" x="826" y="159">WhatsApp button</text>
+              <text class="t-note" x="826" y="174">or staff confirms</text>
+            </g>
+            <path class="arrow" d="M952 164 H970"></path>
+            <g>
+              <rect class="node" x="970" y="112" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="984" y="140">Pack</text>
+              <text class="t-note" x="984" y="159">staff pick stock</text>
+              <text class="t-note" x="984" y="174">oldest batch first</text>
+            </g>
+            <path class="arrow" d="M1110 164 H1128"></path>
+            <g>
+              <rect class="node" x="1128" y="112" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="1142" y="140">Deliver</text>
+              <text class="t-note" x="1142" y="159">courier to address</text>
+              <text class="t-note" x="1142" y="174">flat 90 EGP</text>
+            </g>
+            <path class="arrow" d="M1268 164 H1286"></path>
+            <g>
+              <rect class="node-teal" x="1286" y="112" width="140" height="104" rx="9"></rect>
+              <text class="t-step t-white" x="1300" y="140">Pay cash</text>
+              <text class="t-step t-white" x="1300" y="155">&amp; receive</text>
+              <text class="t-note t-white-soft" x="1300" y="178">courier collects</text>
+            </g>
+
+            <!-- Card off-ramp -->
+            <path class="arrow-dash" d="M566 216 V236"></path>
+            <rect class="node-grey" x="446" y="236" width="300" height="38" rx="19"></rect>
+            <use href="#i-card" x="462" y="247" width="15" height="15" class="icon" style="color:#71807b"></use>
+            <text class="t-xs" x="486" y="260">Card payment — built, but not offered</text>
+
+            <!-- Lane 2 -->
+            <rect class="zone-soft" x="20" y="290" width="1440" height="170" rx="12"></rect>
+            <text class="t-cap" x="40" y="322">Business</text>
+            <text class="t-sm" x="40" y="344">Salesperson</text>
+            <text class="t-xs" x="40" y="362">cash or on-account</text>
+            <use href="#i-users" x="40" y="378" width="22" height="22" class="icon"></use>
+
+            <g>
+              <rect class="node" x="180" y="322" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="194" y="350">Visit or call</text>
+              <text class="t-note" x="194" y="369">salesperson route</text>
+              <text class="t-note" x="194" y="384">customer record</text>
+            </g>
+            <path class="arrow" d="M320 374 H338"></path>
+            <g>
+              <rect class="node" x="338" y="322" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="352" y="350">Choose</text>
+              <text class="t-note" x="352" y="369">customer price list</text>
+              <text class="t-note" x="352" y="384">line discounts/fees</text>
+            </g>
+            <path class="arrow" d="M478 374 H496"></path>
+            <g>
+              <rect class="node" x="496" y="322" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="510" y="350">Staff order</text>
+              <text class="t-note" x="510" y="369">cash or on-account</text>
+              <text class="t-note" x="510" y="384">credit limit check</text>
+            </g>
+            <path class="arrow" d="M636 374 H654"></path>
+            <g>
+              <rect class="node-teal" x="654" y="322" width="140" height="104" rx="9"></rect>
+              <text class="t-step t-white" x="668" y="350">Starts</text>
+              <text class="t-step t-white" x="668" y="365">confirmed</text>
+              <text class="t-note t-white-soft" x="668" y="388">no waiting step</text>
+            </g>
+            <path class="arrow" d="M794 374 H812"></path>
+            <g>
+              <rect class="node" x="812" y="322" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="826" y="350">Pack</text>
+              <text class="t-note" x="826" y="369">stock reserved</text>
+              <text class="t-note" x="826" y="384">from the right place</text>
+            </g>
+            <path class="arrow" d="M952 374 H970"></path>
+            <g>
+              <rect class="node" x="970" y="322" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="984" y="350">Salesperson</text>
+              <text class="t-step" x="984" y="365">delivers</text>
+              <text class="t-note" x="984" y="388">business customer</text>
+            </g>
+            <path class="arrow" d="M1110 374 H1128"></path>
+            <g>
+              <rect class="node" x="1128" y="322" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="1142" y="350">Receives</text>
+              <text class="t-note" x="1142" y="369">order delivered</text>
+              <text class="t-note" x="1142" y="384">status updated</text>
+            </g>
+            <path class="arrow" d="M1268 374 H1286"></path>
+            <g>
+              <rect class="node" x="1286" y="322" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="1300" y="350">Pay later</text>
+              <text class="t-note" x="1300" y="369">account balance</text>
+              <text class="t-note" x="1300" y="384">or cash on delivery</text>
+            </g>
+
+            <!-- Lane 3 -->
+            <rect class="zone-soft" x="20" y="500" width="1440" height="170" rx="12"></rect>
+            <text class="t-cap" x="40" y="532">Staff-created</text>
+            <text class="t-sm" x="40" y="554">Phone / counter</text>
+            <text class="t-xs" x="40" y="572">for guest or customer</text>
+            <use href="#i-cart" x="40" y="588" width="22" height="22" class="icon"></use>
+
+            <g>
+              <rect class="node" x="180" y="532" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="194" y="560">Order arrives</text>
+              <text class="t-note" x="194" y="579">phone, WhatsApp,</text>
+              <text class="t-note" x="194" y="594">counter or visit</text>
+            </g>
+            <path class="arrow" d="M320 584 H338"></path>
+            <g>
+              <rect class="node" x="338" y="532" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="352" y="560">Choose</text>
+              <text class="t-note" x="352" y="579">products and prices</text>
+              <text class="t-note" x="352" y="594">for guest or customer</text>
+            </g>
+            <path class="arrow" d="M478 584 H496"></path>
+            <g>
+              <rect class="node" x="496" y="532" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="510" y="560">Staff order</text>
+              <text class="t-note" x="510" y="579">cash or on-account</text>
+              <text class="t-note" x="510" y="594">delivery day set</text>
+            </g>
+            <path class="arrow" d="M636 584 H654"></path>
+            <g>
+              <rect class="node-teal" x="654" y="532" width="140" height="104" rx="9"></rect>
+              <text class="t-step t-white" x="668" y="560">Starts</text>
+              <text class="t-step t-white" x="668" y="575">confirmed</text>
+              <text class="t-note t-white-soft" x="668" y="598">no waiting step</text>
+            </g>
+            <path class="arrow" d="M794 584 H812"></path>
+            <g>
+              <rect class="node" x="812" y="532" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="826" y="560">Pack</text>
+              <text class="t-note" x="826" y="579">staff or storekeeper</text>
+              <text class="t-note" x="826" y="594">batch recorded</text>
+            </g>
+            <path class="arrow" d="M952 584 H970"></path>
+            <g>
+              <rect class="node" x="970" y="532" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="984" y="560">Deliver</text>
+              <text class="t-note" x="984" y="579">courier or</text>
+              <text class="t-note" x="984" y="594">salesperson</text>
+            </g>
+            <path class="arrow" d="M1110 584 H1128"></path>
+            <g>
+              <rect class="node" x="1128" y="532" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="1142" y="560">Receives</text>
+              <text class="t-note" x="1142" y="579">cash or account</text>
+              <text class="t-note" x="1142" y="594">status updated</text>
+            </g>
+            <path class="arrow" d="M1268 584 H1286"></path>
+            <g>
+              <rect class="node" x="1286" y="532" width="140" height="104" rx="9"></rect>
+              <text class="t-step" x="1300" y="560">Record</text>
+              <text class="t-note" x="1300" y="579">receipt or balance</text>
+              <text class="t-note" x="1300" y="594">books updated</text>
+            </g>
+
+            <text class="t-xs" x="40" y="698">A card order would start confirmed, but there is no card button in checkout today. The card path has only been tested in a simulation.</text>
+          </svg>
+        </div>
+        <div class="diagram-caption">
+          <span>Guest orders wait for confirmation. Business and staff-created orders start confirmed.</span>
+          <span>Orange = waiting · teal = confirmed at creation</span>
+        </div>
+      </div>
+
+      <div class="pay-options mt-16" aria-label="Payment options available today">
+        <div class="pay-card available">
+          <div class="pay-head">
+            <span class="pay-icon"><svg aria-hidden="true"><use href="#i-truck"></use></svg></span>
+            <span class="status-chip ok">Available</span>
+          </div>
+          <h3>Cash on delivery</h3>
+          <p>Website and staff orders. The system marks the order paid when it is placed; the courier collects the cash later.</p>
+        </div>
+        <div class="pay-card limited">
+          <div class="pay-head">
+            <span class="pay-icon"><svg aria-hidden="true"><use href="#i-bank"></use></svg></span>
+            <span class="status-chip partial">Business only</span>
+          </div>
+          <h3>On-account</h3>
+          <p>A staff-created order for a registered customer. The credit limit is checked; payment later reduces the balance, not the order status.</p>
+        </div>
+        <div class="pay-card off">
+          <div class="pay-head">
+            <span class="pay-icon"><svg aria-hidden="true"><use href="#i-card"></use></svg></span>
+            <span class="status-chip off">Not available</span>
+          </div>
+          <h3>Card through Paymob</h3>
+          <p>Built behind the scenes, but checkout has no card button and it has never been tested against the real payment service.</p>
+        </div>
+      </div>
+
+      <div class="callout warn mt-16">
+        <svg aria-hidden="true"><use href="#i-alert"></use></svg>
+        <div><strong>Checkout is not the same on both front doors.</strong> The website always adds 14% VAT and a flat 90 EGP delivery. A staff order starts with 0% VAT and 0 EGP delivery unless the staff member types a value. The website’s city dropdown has 15 cities, but the system charges the same 90 EGP to any address.</div>
+      </div>
+
+      <details class="explain diagram-help">
+        <summary>What the customer experiences</summary>
+        <div class="explain-body">
+          <ul>
+            <li><strong>Guest:</strong> no account or sign-in. Name, phone, address, optional map pin and a today-or-tomorrow delivery choice. The order is placed as cash on delivery and waits for a confirmation from the customer or staff. A reminder goes out in the final day; after 3 days it cancels and the stock returns. Each order gets a private tracking link; a wrong link shows not found.</li>
+            <li><strong>Business customer:</strong> a salesperson or staff member creates the order from the dashboard, using the customer’s price list. A cash order can be paid on delivery; an on-account order is checked against the credit limit and starts confirmed.</li>
+            <li><strong>Staff-created order:</strong> the same staff order screen, used for a phone, WhatsApp or counter order. It can be for a registered customer or a guest, and it starts confirmed.</li>
+            <li><strong>WhatsApp:</strong> the messages and Confirm/Cancel buttons are built. Live sending depends on the business number and approved message templates being supplied.</li>
+            <li><strong>Card:</strong> the path exists, but it is not shown to customers. If it were switched on today, several payment failures would need fixing first (see the owner decisions and the status board).</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- 03 — ORDERS -->
+    <section class="guide-section" id="orders" aria-labelledby="orders-title">
+      <div class="section-head">
+        <div class="section-index">03</div>
+        <div>
+          <h2 id="orders-title">Order management</h2>
+          <p class="section-lede">Every order follows the same five steps. Only cancellation leaves the path early. Two timers act without staff.</p>
+        </div>
+      </div>
+      <div class="diagram-card">
+        <div class="diagram-topbar">
+          <span class="diagram-label">Order state flowchart</span>
+          <span class="hint">Who acts · what triggers it · where it can end</span>
+        </div>
+        <div class="diagram-scroll wide">
+          <svg class="diagram" viewBox="0 0 1480 820" role="img" aria-labelledby="orderTitle orderDesc">
+            <title id="orderTitle">How an order moves from placement to delivery or cancellation</title>
+            <desc id="orderDesc">Website cash orders start waiting for confirmation; staff and on-account orders start confirmed. The five steps are waiting for confirmation, confirmed, packing, out for delivery and delivered. Cancellation is possible before delivery, with a required reason. Unconfirmed cash orders cancel after three days; unpaid card orders would cancel after one hour. Card payment is not offered.</desc>
+
+            <rect class="bg" width="1480" height="820" rx="18"></rect>
+            <text class="t-cap" x="75" y="48">Two entry points</text>
+            <text class="t-xs" x="700" y="48">Only cancellation leaves the path early</text>
+
+            <!-- Start boxes -->
+            <g>
+              <rect class="node" x="75" y="80" width="230" height="82" rx="9"></rect>
+              <text class="t-step" x="91" y="108">Website cash order</text>
+              <text class="t-note" x="91" y="127">guest or business customer</text>
+              <text class="t-note t-teal" x="91" y="145">starts waiting</text>
+            </g>
+            <g>
+              <rect class="node" x="350" y="80" width="230" height="82" rx="9"></rect>
+              <text class="t-step" x="366" y="108">Staff / on-account</text>
+              <text class="t-note" x="366" y="127">created in the dashboard</text>
+              <text class="t-note t-teal" x="366" y="145">starts confirmed</text>
+            </g>
+            <g>
+              <rect class="node-grey" x="625" y="80" width="230" height="82" rx="9"></rect>
+              <text class="t-step" x="641" y="108">Website card order</text>
+              <text class="t-note" x="641" y="127">built, but not offered</text>
+              <text class="t-note" x="641" y="145">would start confirmed</text>
+            </g>
+
+            <path class="arrow" d="M190 162 V300"></path>
+            <path class="arrow" d="M465 162 V300"></path>
+            <path class="arrow-dash" d="M740 162 L560 300"></path>
+
+            <!-- Main states -->
+            <g>
+              <rect class="node-orange" x="75" y="300" width="230" height="110" rx="10"></rect>
+              <text class="t" x="91" y="330">Waiting for</text>
+              <text class="t" x="91" y="347">confirmation</text>
+              <text class="t-note" x="91" y="370">who: customer or staff</text>
+              <text class="t-note" x="91" y="386">not yet confirmed</text>
+            </g>
+            <path class="arrow" d="M305 355 H350"></path>
+            <text class="t-xs t-halo" x="327" y="450" text-anchor="middle">customer or staff confirms</text>
+
+            <g>
+              <rect class="node" x="350" y="300" width="230" height="110" rx="10"></rect>
+              <text class="t" x="366" y="330">Confirmed</text>
+              <text class="t" x="366" y="347">waiting to pack</text>
+              <text class="t-note" x="366" y="370">who: staff</text>
+              <text class="t-note" x="366" y="386">stock is reserved</text>
+            </g>
+            <path class="arrow" d="M580 355 H625"></path>
+            <text class="t-xs t-halo" x="602" y="450" text-anchor="middle">staff starts packing</text>
+
+            <g>
+              <rect class="node" x="625" y="300" width="230" height="110" rx="10"></rect>
+              <text class="t" x="641" y="330">Packing</text>
+              <text class="t-note" x="641" y="355">who: staff / storekeeper</text>
+              <text class="t-note" x="641" y="372">stock is picked</text>
+              <text class="t-note" x="641" y="388">batch is recorded</text>
+            </g>
+            <path class="arrow" d="M855 355 H900"></path>
+            <text class="t-xs t-halo" x="877" y="450" text-anchor="middle">handed to courier</text>
+
+            <g>
+              <rect class="node" x="900" y="300" width="230" height="110" rx="10"></rect>
+              <text class="t" x="916" y="330">Out for delivery</text>
+              <text class="t-note" x="916" y="355">who: courier or salesperson</text>
+              <text class="t-note" x="916" y="372">customer is contacted</text>
+              <text class="t-note" x="916" y="388">cash may be collected</text>
+            </g>
+            <path class="arrow" d="M1130 355 H1175"></path>
+            <text class="t-xs t-halo" x="1152" y="450" text-anchor="middle">customer receives</text>
+
+            <g>
+              <rect class="node-teal" x="1175" y="300" width="230" height="110" rx="10"></rect>
+              <text class="t t-white" x="1191" y="332">Delivered</text>
+              <text class="t-note t-white-soft" x="1191" y="356">final state</text>
+              <text class="t-note t-white-soft" x="1191" y="373">no cancellation</text>
+              <text class="t-note t-white-soft" x="1191" y="390">return window starts here</text>
+            </g>
+
+            <!-- Cancellation rail -->
+            <line class="connector cancel-rail" x1="190" y1="580" x2="1015" y2="580"></line>
+            <path class="connector cancel-rail" d="M190 410 V580"></path>
+            <path class="connector cancel-rail" d="M465 410 V580"></path>
+            <path class="connector cancel-rail" d="M740 410 V580"></path>
+            <path class="connector cancel-rail" d="M1015 410 V580"></path>
+            <path class="arrow-red" d="M740 580 V650"></path>
+            <text class="t-xs t-red" x="60" y="586">Cancellation path</text>
+
+            <text class="t-xs t-halo" x="200" y="520">3 days unconfirmed</text>
+            <text class="t-xs t-halo" x="475" y="545">1 hour, card only</text>
+            <text class="t-xs t-halo" x="750" y="520">staff cancels</text>
+            <text class="t-xs t-halo" x="1025" y="545">staff cancels</text>
+
+            <g>
+              <rect class="node-red" x="625" y="650" width="230" height="110" rx="10"></rect>
+              <text class="t t-red" x="641" y="682">Cancelled</text>
+              <text class="t-note" x="641" y="705">reason is required</text>
+              <text class="t-note" x="641" y="722">stock returns to its batch</text>
+              <text class="t-note" x="641" y="739">sale is reversed in the books</text>
+            </g>
+
+            <!-- Customer no-reply panel -->
+            <rect class="node-orange" x="1175" y="470" width="230" height="190" rx="10"></rect>
+            <use href="#i-clock" x="1191" y="485" width="15" height="15" class="icon-orange"></use>
+            <text class="t-step" x="1214" y="497">Customer does not reply</text>
+            <text class="t-note" x="1191" y="523">Reminder in the final</text>
+            <text class="t-note" x="1191" y="539">24 hours of the 3-day</text>
+            <text class="t-note" x="1191" y="555">window.</text>
+            <text class="t-note" x="1191" y="580">After 3 days:</text>
+            <text class="t-note" x="1191" y="596">auto-cancel.</text>
+            <text class="t-note" x="1191" y="620">Stock returns.</text>
+            <text class="t-note" x="1191" y="636">No customer message</text>
+            <text class="t-note" x="1191" y="652">is sent today.</text>
+
+            <text class="t-xs" x="75" y="790">Staff and on-account orders never expire. A card order would expire after 1 hour unpaid — but customers cannot choose card today.</text>
+          </svg>
+        </div>
+        <div class="diagram-caption">
+          <span>Every change is timestamped and appears on the customer tracking page.</span>
+          <span>Orange = waiting · red = cancellation path</span>
+        </div>
+      </div>
+
+      <div class="grid-3 mt-16">
+        <div class="callout neutral">
+          <svg aria-hidden="true"><use href="#i-x"></use></svg>
+          <div><strong>What cancellation does.</strong> Returns stock to the exact batch and location, restores any on-account balance, and reverses the sale in the books. A reason is required. Delivered orders cannot be cancelled.</div>
+        </div>
+        <div class="callout warn">
+          <svg aria-hidden="true"><use href="#i-clock"></use></svg>
+          <div><strong>What happens with no reply.</strong> A website cash order gets a reminder in the final 24 hours. After 3 days it cancels automatically and the stock returns. The customer is not messaged about the cancellation today.</div>
+        </div>
+        <div class="callout risk">
+          <svg aria-hidden="true"><use href="#i-alert"></use></svg>
+          <div><strong>When money was already taken.</strong> A card-paid order must be refunded first, not cancelled directly. After a full refund, a cancellation can still return the stock a second time, and the order can still be marked delivered.</div>
+        </div>
+      </div>
+
+      <details class="explain diagram-help">
+        <summary>Why the order flow matters to the business</summary>
+        <div class="explain-body">
+          <p>The flow is deliberately simple: five steps forward, one exit. The complexity is in the exceptions.</p>
+          <ul>
+            <li><strong>Website cash</strong> starts at “waiting for confirmation” because a guest has not yet spoken to staff. <strong>Staff and on-account</strong> orders start confirmed because staff created them.</li>
+            <li><strong>Stock is reserved when the order is placed</strong> and can never go negative. If the chosen location is short, the order fails rather than borrowing from another warehouse or trunk.</li>
+            <li><strong>Packing is the edit deadline.</strong> Charges can be changed only before packing, and never after a card payment has started. Items and quantities cannot be changed after the order is created.</li>
+            <li><strong>Cancellation is a separate command</strong>, not just another status. That is why it can reverse the stock and the sale cleanly.</li>
+            <li><strong>Returns are separate.</strong> They start only after delivery and need supervisor approval. The return path has its own timeline and money rules (see Money &amp; accounting).</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- 04 — STOCK -->
+    <section class="guide-section" id="stock" aria-labelledby="stock-title">
+      <div class="section-head">
+        <div class="section-index">04</div>
+        <div>
+          <h2 id="stock-title">Purchasing and inventory</h2>
+          <p class="section-lede">Goods arrive from suppliers, are kept in batches with expiry dates, and leave oldest-first for a sale or for production.</p>
+        </div>
+      </div>
+      <div class="diagram-card">
+        <div class="diagram-topbar">
+          <span class="diagram-label">Supply chain and stock map</span>
+          <span class="hint">Arrival → location → batch → sale or production</span>
+        </div>
+        <div class="diagram-scroll wide">
+          <svg class="diagram" viewBox="0 0 1480 960" role="img" aria-labelledby="stockTitle stockDesc">
+            <title id="stockTitle">How stock arrives, where it lives and which batch is sold</title>
+            <desc id="stockDesc">Suppliers send goods against a purchase order. Receiving creates a batch, raises stock, raises the supplier balance and posts the purchase. Stock lives in the main warehouse, salespeople's trunks or a manufacturer site. Sales and production use the oldest batch first. Expired batches cannot be sold. Low-stock alerts appear only in the dashboard. Returns go into the newest batch first, even if it has expired.</desc>
+
+            <rect class="bg" width="1480" height="960" rx="18"></rect>
+
+            <!-- Band 1: arrival -->
+            <text class="t-cap" x="60" y="58">How stock arrives</text>
+            <line class="rule" x1="210" y1="54" x2="1420" y2="54"></line>
+
+            <g>
+              <rect class="node-ext" x="50" y="90" width="200" height="120" rx="10"></rect>
+              <text class="t-step" x="66" y="118">Supplier</text>
+              <text class="t-note" x="66" y="140">goods + purchase VAT</text>
+              <text class="t-note" x="66" y="156">you owe after receipt</text>
+              <text class="t-note" x="66" y="180">payment lowers the</text>
+              <text class="t-note" x="66" y="195">balance</text>
+            </g>
+            <path class="arrow" d="M250 150 H280"></path>
+            <g>
+              <rect class="node" x="280" y="90" width="200" height="120" rx="10"></rect>
+              <text class="t-step" x="296" y="118">Purchase order</text>
+              <text class="t-note" x="296" y="140">draft → sent → received</text>
+              <text class="t-note" x="296" y="156">goods + VAT + charges</text>
+              <text class="t-note" x="296" y="180">one receipt only</text>
+              <text class="t-note" x="296" y="195">no delivery fee</text>
+            </g>
+            <path class="arrow" d="M480 150 H510"></path>
+            <g>
+              <rect class="node" x="510" y="90" width="200" height="120" rx="10"></rect>
+              <text class="t-step" x="526" y="118">Receiving</text>
+              <text class="t-note" x="526" y="140">creates the batch</text>
+              <text class="t-note" x="526" y="156">raises stock</text>
+              <text class="t-note" x="526" y="180">raises what you owe</text>
+              <text class="t-note" x="526" y="195">posts the purchase</text>
+            </g>
+            <path class="arrow" d="M710 150 H740"></path>
+            <g>
+              <rect class="node" x="740" y="90" width="200" height="120" rx="10"></rect>
+              <text class="t-step" x="756" y="118">Warehouse</text>
+              <text class="t-note" x="756" y="140">the main stock location</text>
+              <text class="t-note" x="756" y="156">also trunks and</text>
+              <text class="t-note" x="756" y="180">manufacturer sites</text>
+            </g>
+            <path class="arrow" d="M940 150 H970"></path>
+            <g>
+              <rect class="node" x="970" y="90" width="200" height="120" rx="10"></rect>
+              <text class="t-step" x="986" y="118">Stock batch</text>
+              <text class="t-note" x="986" y="140">production date</text>
+              <text class="t-note" x="986" y="156">expiry date</text>
+              <text class="t-note" x="986" y="180">unit cost for FIFO</text>
+            </g>
+            <path class="arrow" d="M1170 150 H1200"></path>
+            <g>
+              <rect class="node-soft" x="1200" y="90" width="200" height="120" rx="10"></rect>
+              <text class="t-step" x="1216" y="118">Sale or production</text>
+              <text class="t-note" x="1216" y="140">oldest batch first</text>
+              <text class="t-note" x="1216" y="156">customer order</text>
+              <text class="t-note" x="1216" y="180">or raw material</text>
+            </g>
+
+            <path class="arrow-dash" d="M610 210 V232"></path>
+            <rect class="node-grey" x="500" y="232" width="220" height="36" rx="18"></rect>
+            <text class="t-xs" x="518" y="255">Under-receipt closes the PO</text>
+
+            <text class="t-xs" x="970" y="248">Books vs batch cost: purchase VAT is added to stock value in the books,</text>
+            <text class="t-xs" x="970" y="264">but the batch unit cost excludes VAT, discounts and fees.</text>
+
+            <!-- Band 2: locations -->
+            <text class="t-cap" x="60" y="320">Where stock lives</text>
+            <line class="rule" x1="220" y1="316" x2="1420" y2="316"></line>
+
+            <g>
+              <rect class="node" x="80" y="350" width="380" height="130" rx="10"></rect>
+              <text class="t" x="100" y="380">Main warehouse</text>
+              <text class="t-note" x="100" y="403">sellable stock for the website and</text>
+              <text class="t-note" x="100" y="419">most staff orders</text>
+              <text class="t-note" x="100" y="444">stock can never go negative</text>
+              <text class="t-note" x="100" y="460">no borrowing from other places</text>
+            </g>
+
+            <g>
+              <rect class="node" x="550" y="350" width="380" height="130" rx="10"></rect>
+              <text class="t" x="570" y="380">Salesperson’s trunk</text>
+              <text class="t-note" x="570" y="403">stock carried in the car</text>
+              <text class="t-note" x="570" y="419">goods in trust, not a sale</text>
+              <text class="t-note" x="570" y="444">the storekeeper assigns or</text>
+              <text class="t-note" x="570" y="460">takes it back; no journal</text>
+            </g>
+
+            <g>
+              <rect class="node" x="1020" y="350" width="380" height="130" rx="10"></rect>
+              <text class="t" x="1040" y="380">Manufacturer site</text>
+              <text class="t-note" x="1040" y="403">raw materials sent for production</text>
+              <text class="t-note" x="1040" y="419">finished goods received back</text>
+              <text class="t-note" x="1040" y="444">the manufacturer is paid a fee</text>
+              <text class="t-note" x="1040" y="460">plus VAT and adjustments</text>
+            </g>
+
+            <path class="arrow" d="M460 390 H550"></path>
+            <text class="t-xs t-halo" x="505" y="382" text-anchor="middle">assign</text>
+            <path class="arrow" d="M550 440 H460"></path>
+            <text class="t-xs t-halo" x="505" y="458" text-anchor="middle">return</text>
+
+            <path class="arrow" d="M460 370 V330 H1020 V350"></path>
+            <text class="t-xs t-halo" x="740" y="323" text-anchor="middle">materials out</text>
+            <path class="arrow" d="M1020 480 V510 H460 V480"></path>
+            <text class="t-xs t-halo" x="740" y="525" text-anchor="middle">finished goods in</text>
+
+            <!-- Band 3: batch selection -->
+            <text class="t-cap" x="60" y="590">Which batch is sold</text>
+            <line class="rule" x1="210" y1="586" x2="1420" y2="586"></line>
+
+            <text class="t-sm" x="80" y="618">FIFO: the oldest production date is sold first.</text>
+
+            <g>
+              <rect class="node-teal" x="80" y="630" width="220" height="130" rx="10"></rect>
+              <text class="t t-white" x="98" y="660">Batch A</text>
+              <text class="t-note t-white-soft" x="98" y="682">oldest production date</text>
+              <text class="t-note t-white-soft" x="98" y="698">sold first</text>
+              <text class="t-note t-white-soft" x="98" y="722">unit cost sets COGS</text>
+            </g>
+            <path class="arrow" d="M300 695 H330"></path>
+            <g>
+              <rect class="node" x="330" y="630" width="220" height="130" rx="10"></rect>
+              <text class="t" x="348" y="660">Batch B</text>
+              <text class="t-note" x="348" y="682">next production date</text>
+              <text class="t-note" x="348" y="698">sold after A</text>
+              <text class="t-note" x="348" y="722">own expiry date</text>
+            </g>
+            <path class="arrow" d="M550 695 H580"></path>
+            <g>
+              <rect class="node" x="580" y="630" width="220" height="130" rx="10"></rect>
+              <text class="t" x="598" y="660">Batch C</text>
+              <text class="t-note" x="598" y="682">newest production date</text>
+              <text class="t-note" x="598" y="698">sold last</text>
+              <text class="t-note" x="598" y="722">own expiry date</text>
+            </g>
+
+            <g>
+              <rect class="node-red" x="850" y="630" width="230" height="130" rx="10"></rect>
+              <text class="t t-red" x="868" y="660">Expired batch</text>
+              <text class="t-note" x="868" y="682">expiry must be after today</text>
+              <text class="t-note" x="868" y="698">a batch expiring today</text>
+              <text class="t-note" x="868" y="714">cannot be sold</text>
+              <text class="t-note" x="868" y="738">stock still counts in totals</text>
+            </g>
+
+            <g>
+              <rect class="node" x="1120" y="630" width="280" height="130" rx="10"></rect>
+              <text class="t" x="1138" y="660">Low-stock alert</text>
+              <text class="t-note" x="1138" y="682">per product, or per product + location</text>
+              <text class="t-note" x="1138" y="698">otherwise the location default of 10</text>
+              <text class="t-note" x="1138" y="714">alerts only when strictly below</text>
+              <text class="t-note" x="1138" y="738">dashboard only; no message is sent</text>
+            </g>
+
+            <text class="t-xs" x="80" y="792">A batch created by hand starts at zero cost. Use a purchase order or a production receipt for costed stock.</text>
+
+            <rect class="node-orange" x="80" y="812" width="1320" height="62" rx="10"></rect>
+            <use href="#i-refresh" x="98" y="832" width="16" height="16" class="icon-orange"></use>
+            <text class="t-sm" x="124" y="836">Returns go into the order’s newest batch first — even if that batch has expired. Expired goods stay unsellable.</text>
+            <text class="t-xs" x="124" y="856">A second partial return can restock the same batch again; this is a known defect on the fix list.</text>
+
+            <text class="t-xs" x="80" y="920">Supplier balance = goods received + VAT + charges − payments. The supplier statement shows goods before VAT, while the balance includes VAT.</text>
+          </svg>
+        </div>
+        <div class="diagram-caption">
+          <span>Stock is always tied to a location, a product and a batch.</span>
+          <span>Oldest batch first · expired stock cannot be sold</span>
+        </div>
+      </div>
+
+      <div class="grid-3 mt-16">
+        <div class="callout">
+          <svg aria-hidden="true"><use href="#i-layers"></use></svg>
+          <div><strong>Three places, one stock rule.</strong> Warehouse, salesperson trunk and manufacturer site all hold stock, but only the main warehouse feeds the website’s “in stock” badge.</div>
+        </div>
+        <div class="callout warn">
+          <svg aria-hidden="true"><use href="#i-wrench"></use></svg>
+          <div><strong>Manual moves are invisible to the books.</strong> Stock corrections and transfers change quantities but post no accounting entry, so stock value and the books can drift apart.</div>
+        </div>
+        <div class="callout risk">
+          <svg aria-hidden="true"><use href="#i-alert"></use></svg>
+          <div><strong>Purchase VAT creates a gap.</strong> The books add VAT, fees and adjustments to stock value, but the batch cost used for cost of goods sold excludes them. The two values differ until an accountant writes off the gap.</div>
+        </div>
+      </div>
+
+      <details class="explain diagram-help">
+        <summary>Where products come from and where they go</summary>
+        <div class="explain-body">
+          <ul>
+            <li><strong>Buying:</strong> staff draft a purchase order for a supplier, send it, and receive the goods once. Receiving creates the batch, increases stock, increases what the business owes, and posts the purchase. Under-receiving is allowed, but the rest cannot be received later — there is no backorder.</li>
+            <li><strong>Selling:</strong> an order reserves stock at the chosen location. The oldest batch is used first. If the location is short, the whole order fails; stock is never borrowed from another location.</li>
+            <li><strong>Producing:</strong> raw materials leave stock oldest-first for a production order. Finished goods come back as a new batch with a stamped unit cost.</li>
+            <li><strong>Transferring:</strong> a batch can move between locations. Moving stock to a trunk is goods in trust, not a sale, and posts nothing to the books.</li>
+            <li><strong>Alerting:</strong> low-stock alerts are visible only in the dashboard. No message is sent to staff or the owner.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- 05 — PRODUCTION -->
+    <section class="guide-section" id="production" aria-labelledby="production-title">
+      <div class="section-head">
+        <div class="section-index">05</div>
+        <div>
+          <h2 id="production-title">Manufacturing</h2>
+          <p class="section-lede">Raw materials become finished sauce through a recipe, a production order, a manufacturing run and a two-person close-out.</p>
+        </div>
+      </div>
+      <div class="diagram-card">
+        <div class="diagram-topbar">
+          <span class="diagram-label">Production flowchart</span>
+          <span class="hint">Raw materials → finished goods → approval</span>
+        </div>
+        <div class="diagram-scroll wide">
+          <svg class="diagram" viewBox="0 0 1480 780" role="img" aria-labelledby="prodTitle prodDesc">
+            <title id="prodTitle">How raw materials become finished sauce products</title>
+            <desc id="prodDesc">Raw materials are issued against a recipe and a production order, manufactured, received as finished products in a new batch, and closed out with a supervisor and an accountant approval. Finished batch cost is good raw material cost divided by good units received. The amount owed to a manufacturer is the fee plus VAT plus adjustments. Waste is planned minus received.</desc>
+
+            <rect class="bg" width="1480" height="780" rx="18"></rect>
+            <text class="t-cap" x="60" y="52">Production flow</text>
+            <line class="rule" x1="190" y1="48" x2="1420" y2="48"></line>
+
+            <!-- Flow row -->
+            <g>
+              <rect class="node-soft" x="60" y="90" width="200" height="120" rx="10"></rect>
+              <text class="t-step" x="76" y="118">Ingredients</text>
+              <text class="t-note" x="76" y="140">raw materials</text>
+              <text class="t-note" x="76" y="156">not sellable</text>
+              <text class="t-note" x="76" y="180">issued oldest-first</text>
+              <text class="t-note" x="76" y="195">whole units leave stock</text>
+            </g>
+            <path class="arrow" d="M260 150 H300"></path>
+            <g>
+              <rect class="node" x="300" y="90" width="200" height="120" rx="10"></rect>
+              <text class="t-step" x="316" y="118">Recipe</text>
+              <text class="t-note" x="316" y="140">one per finished product</text>
+              <text class="t-note" x="316" y="156">quantity per unit</text>
+              <text class="t-note" x="316" y="180">can be fractional</text>
+              <text class="t-note" x="316" y="195">finished product sellable</text>
+            </g>
+            <path class="arrow" d="M500 150 H540"></path>
+            <g>
+              <rect class="node" x="540" y="90" width="200" height="120" rx="10"></rect>
+              <text class="t-step" x="556" y="118">Production order</text>
+              <text class="t-note" x="556" y="140">planned quantity</text>
+              <text class="t-note" x="556" y="156">chosen location</text>
+              <text class="t-note" x="556" y="180">draft → materials sent</text>
+              <text class="t-note" x="556" y="195">cancel only in draft</text>
+            </g>
+            <path class="arrow" d="M740 150 H780"></path>
+            <g>
+              <rect class="node" x="780" y="90" width="200" height="120" rx="10"></rect>
+              <text class="t-step" x="796" y="118">Manufacturing</text>
+              <text class="t-note" x="796" y="140">at a manufacturer</text>
+              <text class="t-note" x="796" y="156">or in-house</text>
+              <text class="t-note" x="796" y="180">waste = planned</text>
+              <text class="t-note" x="796" y="195">minus received</text>
+            </g>
+            <path class="arrow" d="M980 150 H1020"></path>
+            <g>
+              <rect class="node" x="1020" y="90" width="200" height="120" rx="10"></rect>
+              <text class="t-step" x="1036" y="118">Finished products</text>
+              <text class="t-note" x="1036" y="140">new batch</text>
+              <text class="t-note" x="1036" y="156">stamped unit cost</text>
+              <text class="t-note" x="1036" y="180">expiry date</text>
+              <text class="t-note" x="1036" y="195">received into stock</text>
+            </g>
+            <path class="arrow" d="M1220 150 H1260"></path>
+            <g>
+              <rect class="node-teal" x="1260" y="90" width="180" height="120" rx="10"></rect>
+              <text class="t-step t-white" x="1278" y="118">Close-out</text>
+              <text class="t-note t-white-soft" x="1278" y="140">supervisor +</text>
+              <text class="t-note t-white-soft" x="1278" y="156">accountant</text>
+              <text class="t-note t-white-soft" x="1278" y="180">posts the cost</text>
+              <text class="t-note t-white-soft" x="1278" y="195">closes the order</text>
+            </g>
+
+            <!-- Cost panel -->
+            <rect class="zone" x="60" y="270" width="430" height="240" rx="12"></rect>
+            <text class="t-cap" x="82" y="300">Two different cost views</text>
+
+            <rect class="node-soft" x="82" y="316" width="386" height="84" rx="8"></rect>
+            <text class="t-sm" x="98" y="340">What the finished batch costs</text>
+            <text class="t-xs" x="98" y="360">good raw material cost ÷ good units received</text>
+            <text class="t-xs" x="98" y="378">excludes manufacturing fee, VAT and adjustments</text>
+
+            <rect class="node" x="82" y="412" width="386" height="76" rx="8"></rect>
+            <text class="t-sm" x="98" y="436">What you owe the manufacturer</text>
+            <text class="t-xs" x="98" y="456">fee + VAT + adjustments</text>
+            <text class="t-xs" x="98" y="474">added to payables at close-out</text>
+
+            <!-- Waste panel -->
+            <rect class="zone" x="520" y="270" width="300" height="240" rx="12"></rect>
+            <text class="t-cap" x="542" y="300">Waste</text>
+            <text class="t-sm" x="542" y="330">planned − received</text>
+            <text class="t-xs" x="542" y="352">Waste cost is shared in</text>
+            <text class="t-xs" x="542" y="368">proportion to the planned</text>
+            <text class="t-xs" x="542" y="384">quantity.</text>
+            <line class="rule" x1="542" y1="404" x2="798" y2="404"></line>
+            <text class="t-xs" x="542" y="428">Material issue posts no</text>
+            <text class="t-xs" x="542" y="444">journal. Stock and books</text>
+            <text class="t-xs" x="542" y="460">meet at close-out.</text>
+            <text class="t-xs" x="542" y="486">A rejected close-out</text>
+            <text class="t-xs" x="542" y="502">cannot be resubmitted.</text>
+
+            <!-- Close-out panel -->
+            <rect class="zone" x="850" y="270" width="590" height="240" rx="12"></rect>
+            <text class="t-cap" x="872" y="300">Close-out needs two approvals</text>
+
+            <rect class="node" x="872" y="316" width="180" height="62" rx="8"></rect>
+            <text class="t-sm" x="886" y="340">Supervisor</text>
+            <text class="t-xs" x="886" y="358">approves the close-out</text>
+
+            <rect class="node" x="1092" y="316" width="180" height="62" rx="8"></rect>
+            <text class="t-sm" x="1106" y="340">Accountant</text>
+            <text class="t-xs" x="1106" y="358">approves the close-out</text>
+
+            <text class="t-xs t-halo" x="1072" y="392" text-anchor="middle">either order</text>
+
+            <path class="arrow" d="M962 378 V404"></path>
+            <path class="arrow" d="M1182 378 V404"></path>
+            <rect class="node-teal" x="962" y="404" width="220" height="54" rx="8"></rect>
+            <text class="t-sm t-white" x="978" y="428">Order closed</text>
+            <text class="t-xs t-white-soft" x="978" y="446">cost posted · payables updated</text>
+
+            <text class="t-xs" x="872" y="480">Either approver can go first; both are needed.</text>
+            <text class="t-xs" x="872" y="496">An admin holds both steps, so one person can do both.</text>
+
+            <!-- Status rail -->
+            <text class="t-cap" x="60" y="570">Production order status</text>
+            <g>
+              <rect class="pill" x="60" y="586" width="170" height="42" rx="21"></rect>
+              <text class="t-xs" x="78" y="612">Draft</text>
+              <path class="arrow" d="M230 607 H270"></path>
+              <rect class="pill" x="270" y="586" width="190" height="42" rx="21"></rect>
+              <text class="t-xs" x="288" y="612">Materials sent</text>
+              <path class="arrow" d="M460 607 H500"></path>
+              <rect class="pill" x="500" y="586" width="180" height="42" rx="21"></rect>
+              <text class="t-xs" x="518" y="612">In production</text>
+              <path class="arrow" d="M680 607 H720"></path>
+              <rect class="pill" x="720" y="586" width="170" height="42" rx="21"></rect>
+              <text class="t-xs" x="738" y="612">Received</text>
+              <path class="arrow" d="M890 607 H930"></path>
+              <rect class="pill-teal" x="930" y="586" width="160" height="42" rx="21"></rect>
+              <text class="t-xs t-teal" x="948" y="612">Closed</text>
+            </g>
+            <text class="t-xs" x="60" y="660">Cancel is possible only while the order is a draft. Once materials are sent, the order cannot be cancelled.</text>
+
+            <!-- Bottom notes -->
+            <rect class="node-orange" x="60" y="692" width="430" height="62" rx="9"></rect>
+            <text class="t-sm" x="78" y="716">No separate manufacturing login</text>
+            <text class="t-xs" x="78" y="734">Production is done by an admin today.</text>
+
+            <rect class="node-orange" x="520" y="692" width="430" height="62" rx="9"></rect>
+            <text class="t-sm" x="538" y="716">Close-out figures come from the approval</text>
+            <text class="t-xs" x="538" y="734">request, not always from the production order.</text>
+
+            <rect class="node-orange" x="980" y="692" width="460" height="62" rx="9"></rect>
+            <text class="t-sm" x="998" y="716">No manufacturer? The fee, VAT and adjustments</text>
+            <text class="t-xs" x="998" y="734">are credited to cash, not to a supplier.</text>
+          </svg>
+        </div>
+        <div class="diagram-caption">
+          <span>Raw materials leave stock; finished goods come back as a new costed batch.</span>
+          <span>Two cost views: batch cost and manufacturer payable</span>
+        </div>
+      </div>
+
+      <div class="grid-3 mt-16">
+        <div class="callout">
+          <svg aria-hidden="true"><use href="#i-factory"></use></svg>
+          <div><strong>One recipe per finished product.</strong> Raw materials must not be sellable; the finished product must be sellable. Quantities can be fractional in the recipe, but whole units leave stock when materials are sent.</div>
+        </div>
+        <div class="callout warn">
+          <svg aria-hidden="true"><use href="#i-scale"></use></svg>
+          <div><strong>Waste has a cost.</strong> Waste is planned quantity minus received quantity. Its cost is spread across the planned quantity, so every good unit carries a share of what was lost.</div>
+        </div>
+        <div class="callout risk">
+          <svg aria-hidden="true"><use href="#i-alert"></use></svg>
+          <div><strong>Close-out is a control point.</strong> The supervisor and accountant are both required, but either can go first and an admin can hold both steps. A rejected close-out cannot be resubmitted, so the order stays received.</div>
+        </div>
+      </div>
+
+      <details class="explain diagram-help">
+        <summary>What the production team does at each stage</summary>
+        <div class="explain-body">
+          <ul>
+            <li><strong>Plan:</strong> staff choose a finished product and its recipe, set the planned quantity and the location, and create the production order.</li>
+            <li><strong>Send materials:</strong> raw materials are taken oldest-first. Whole units leave stock, rounded up, even if the recipe calls for a fraction. If the location is short, the whole send fails.</li>
+            <li><strong>Produce:</strong> the manufacturer or in-house team makes the sauce. The order moves to “in production”.</li>
+            <li><strong>Receive:</strong> staff record the good finished units. A new batch is created with a stamped unit cost. Waste is the difference between planned and received.</li>
+            <li><strong>Close:</strong> a supervisor and an accountant approve. The final approval posts the manufacturing cost, adds the manufacturer’s fee, VAT and adjustments to payables, and closes the order.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- 06 — MONEY -->
+    <section class="guide-section" id="money" aria-labelledby="money-title">
+      <div class="section-head">
+        <div class="section-index">06</div>
+        <div>
+          <h2 id="money-title">Money and accounting</h2>
+          <p class="section-lede">Who pays, who receives, who owes, and what gets recorded. The answers are different for cash, account sales, refunds, suppliers and manufacturers.</p>
+        </div>
+      </div>
+      <div class="diagram-card">
+        <div class="diagram-topbar">
+          <span class="diagram-label">Money map</span>
+          <span class="hint">Who pays · who receives · who owes · what gets recorded</span>
+        </div>
+        <div class="diagram-scroll wide">
+          <svg class="diagram" viewBox="0 0 1480 760" role="img" aria-labelledby="moneyTitle moneyDesc">
+            <title id="moneyTitle">How money moves through Ahoy</title>
+            <desc id="moneyDesc">Customers pay cash on delivery or against their account. Cash and bank pays suppliers, manufacturers and refunds. Customer balances show who owes Ahoy; supplier and manufacturer balances show who Ahoy owes. VAT collected on sales sits in a tax account with no automatic payment. Every sale, purchase, payment, return and production close-out posts to the books, which feed the reports.</desc>
+
+            <rect class="bg" width="1480" height="760" rx="18"></rect>
+            <text class="t-cap" x="60" y="52">Money in, money out</text>
+            <text class="t-xs" x="1080" y="52">Orange = money moves · teal = obligation or record</text>
+
+            <!-- Customer -->
+            <g>
+              <rect class="node" x="60" y="100" width="320" height="170" rx="11"></rect>
+              <use href="#i-user" x="80" y="114" width="20" height="20" class="icon"></use>
+              <text class="t" x="110" y="130">Customer</text>
+              <text class="t-note" x="80" y="158">Pays: cash on delivery,</text>
+              <text class="t-note" x="80" y="174">bank transfer or cheque</text>
+              <text class="t-note" x="80" y="198">Owes: on-account balance</text>
+              <text class="t-note" x="80" y="222">Receives: refunds and</text>
+              <text class="t-note" x="80" y="238">credit notes</text>
+            </g>
+
+            <!-- Cash and bank -->
+            <g>
+              <rect class="node-teal" x="470" y="100" width="360" height="170" rx="11"></rect>
+              <use href="#i-coins" x="490" y="114" width="20" height="20" class="icon-white"></use>
+              <text class="t t-white" x="520" y="130">Cash &amp; bank</text>
+              <text class="t-note t-white-soft" x="490" y="158">Receives customer cash and</text>
+              <text class="t-note t-white-soft" x="490" y="174">account payments</text>
+              <text class="t-note t-white-soft" x="490" y="198">Pays suppliers, manufacturers</text>
+              <text class="t-note t-white-soft" x="490" y="214">and refunds</text>
+              <text class="t-note t-white-soft" x="490" y="238">Card settlement would land here</text>
+            </g>
+
+            <!-- Suppliers -->
+            <g>
+              <rect class="node-ext" x="980" y="80" width="300" height="150" rx="11"></rect>
+              <text class="t" x="1000" y="108">Suppliers</text>
+              <text class="t-note" x="1000" y="132">Goods + purchase VAT</text>
+              <text class="t-note" x="1000" y="154">Receiving raises what you owe</text>
+              <text class="t-note" x="1000" y="178">Statement: goods before VAT</text>
+              <text class="t-note" x="1000" y="194">Balance: includes VAT</text>
+              <text class="t-note" x="1000" y="216">Payments are not tied to a PO</text>
+            </g>
+
+            <!-- Manufacturers -->
+            <g>
+              <rect class="node-ext" x="980" y="250" width="300" height="150" rx="11"></rect>
+              <text class="t" x="1000" y="278">Manufacturers</text>
+              <text class="t-note" x="1000" y="302">Production service</text>
+              <text class="t-note" x="1000" y="324">Fee + VAT + adjustments</text>
+              <text class="t-note" x="1000" y="348">Statement: fee only</text>
+              <text class="t-note" x="1000" y="364">Balance: includes VAT and changes</text>
+              <text class="t-note" x="1000" y="386">Paid from cash &amp; bank</text>
+            </g>
+
+            <!-- Balances -->
+            <g>
+              <rect class="node-soft" x="60" y="340" width="320" height="180" rx="11"></rect>
+              <text class="t" x="80" y="370">Balances</text>
+              <text class="t-note" x="80" y="396">Who owes you:</text>
+              <text class="t-note" x="80" y="412">customer balances (AR)</text>
+              <text class="t-note" x="80" y="438">Who you owe:</text>
+              <text class="t-note" x="80" y="454">suppliers and manufacturers (AP)</text>
+              <text class="t-note" x="80" y="480">A negative customer balance</text>
+              <text class="t-note" x="80" y="496">is a prepayment</text>
+            </g>
+
+            <!-- Tax -->
+            <g>
+              <rect class="node-orange" x="470" y="340" width="360" height="160" rx="11"></rect>
+              <use href="#i-percent" x="490" y="354" width="18" height="18" class="icon-orange"></use>
+              <text class="t" x="518" y="370">Tax account</text>
+              <text class="t-note" x="490" y="398">VAT collected on sales sits here</text>
+              <text class="t-note" x="490" y="420">No automatic payment to the</text>
+              <text class="t-note" x="490" y="436">tax authority</text>
+              <text class="t-note" x="490" y="460">Returns and credit notes do not</text>
+              <text class="t-note" x="490" y="476">reverse VAT automatically</text>
+              <text class="t-note" x="490" y="494">A manual bookkeeping entry is needed</text>
+            </g>
+
+            <!-- Books -->
+            <g>
+              <rect class="node" x="470" y="560" width="520" height="150" rx="11"></rect>
+              <text class="t" x="490" y="590">Accounting &amp; books</text>
+              <text class="t-note" x="490" y="616">Every sale, purchase, payment, return,</text>
+              <text class="t-note" x="490" y="632">production close-out, disposal and sample</text>
+              <text class="t-note" x="490" y="656">Entries balance. Mistakes are fixed by</text>
+              <text class="t-note" x="490" y="672">reversing, never by editing.</text>
+            </g>
+
+            <!-- Reports -->
+            <g>
+              <rect class="node" x="1060" y="560" width="340" height="150" rx="11"></rect>
+              <text class="t" x="1080" y="590">Reports</text>
+              <text class="t-note" x="1080" y="616">Trial balance, income statement,</text>
+              <text class="t-note" x="1080" y="632">AR/AP aging, sales, stock,</text>
+              <text class="t-note" x="1080" y="648">production and field activity</text>
+              <text class="t-note" x="1080" y="672">Most export to PDF or Excel</text>
+            </g>
+
+            <!-- Money arrows -->
+            <path class="arrow-money" d="M380 160 H470"></path>
+            <text class="t-xs t-halo" x="425" y="150" text-anchor="middle">pays</text>
+            <path class="arrow-money" d="M470 220 H380"></path>
+            <text class="t-xs t-halo" x="425" y="238" text-anchor="middle">refunds</text>
+
+            <path class="arrow" d="M220 270 V340"></path>
+            <text class="t-xs t-halo" x="110" y="310">on-account</text>
+            <path class="arrow" d="M280 340 V270"></path>
+            <text class="t-xs t-halo" x="290" y="310">credit note</text>
+
+            <path class="arrow-money" d="M380 400 H430 V300 H650 V270"></path>
+            <text class="t-xs t-halo" x="440" y="330">payments</text>
+
+            <path class="arrow-money" d="M830 140 H980"></path>
+            <text class="t-xs t-halo" x="905" y="130" text-anchor="middle">supplier payments</text>
+
+            <path class="arrow-money" d="M830 220 H900 V330 H980"></path>
+            <text class="t-xs t-halo" x="890" y="310" text-anchor="end">manufacturer payments</text>
+
+            <path class="arrow-money" d="M650 270 V340" style="stroke-dasharray:5 4"></path>
+            <text class="t-xs t-halo" x="660" y="310">VAT, manual</text>
+
+            <path class="arrow" d="M830 205 H930 V560"></path>
+            <text class="t-xs t-halo" x="940" y="420">posts</text>
+            <path class="arrow" d="M990 635 H1060"></path>
+          </svg>
+        </div>
+        <div class="diagram-caption">
+          <span>Money moves through cash and bank. Obligations sit in balances. The books record all of it.</span>
+          <span>VAT has no automatic payment path today</span>
+        </div>
+      </div>
+
+      <div class="callout risk mt-16">
+        <svg aria-hidden="true"><use href="#i-alert"></use></svg>
+        <div><strong>The most confusing money fact:</strong> a cash order is marked paid when it is placed, before the courier collects. A guest cash order has no salesperson, so it never appears in a daily cash report. A customer payment reduces the account balance but does not change the order’s “unpaid” status.</div>
+      </div>
+
+      <h3 class="mt-32" style="font-family:var(--serif);font-size:28px;font-weight:600;margin-bottom:4px;">Follow the money in five examples</h3>
+      <p class="small-note" style="margin-bottom:14px;">Each example uses round numbers so the rule is easy to see. They are illustrations, not live orders.</p>
+
+      <div data-tabs>
+        <div class="scenario-tabs" role="tablist" aria-label="Money examples">
+          <button class="scenario-tab" type="button" role="tab" id="tab-cash" aria-controls="panel-cash" aria-selected="true">Cash on delivery</button>
+          <button class="scenario-tab" type="button" role="tab" id="tab-account" aria-controls="panel-account" aria-selected="false" tabindex="-1">On-account</button>
+          <button class="scenario-tab" type="button" role="tab" id="tab-return" aria-controls="panel-return" aria-selected="false" tabindex="-1">Return &amp; refund</button>
+          <button class="scenario-tab" type="button" role="tab" id="tab-supplier" aria-controls="panel-supplier" aria-selected="false" tabindex="-1">Supplier &amp; manufacturer</button>
+          <button class="scenario-tab" type="button" role="tab" id="tab-vat" aria-controls="panel-vat" aria-selected="false" tabindex="-1">VAT &amp; books</button>
+        </div>
+
+        <div class="scenario-panel" role="tabpanel" id="panel-cash" aria-labelledby="tab-cash">
+          <div class="scenario-grid">
+            <div>
+              <svg class="diagram" viewBox="0 0 900 220" role="img" aria-labelledby="cashExTitle cashExDesc">
+                <title id="cashExTitle">Cash on delivery example</title>
+                <desc id="cashExDesc">Two units at 100 EGP, VAT 28 EGP, delivery 90 EGP, total 318 EGP. The customer pays the courier, cash and bank receives 318, and the books record the sale and VAT.</desc>
+                <rect width="900" height="220" rx="12" fill="#EAF0EC"></rect>
+                <g>
+                  <rect class="node" x="20" y="45" width="180" height="120" rx="9"></rect>
+                  <text class="t-xs t-muted" x="36" y="70">CUSTOMER PAYS</text>
+                  <text class="t-lg" x="36" y="102">318 EGP</text>
+                  <text class="t-note" x="36" y="124">2 × 100 goods</text>
+                  <text class="t-note" x="36" y="140">+ 28 VAT + 90 delivery</text>
+                </g>
+                <path class="arrow-money" d="M200 105 H240"></path>
+                <g>
+                  <rect class="node" x="240" y="45" width="180" height="120" rx="9"></rect>
+                  <text class="t-xs t-muted" x="256" y="70">COURIER COLLECTS</text>
+                  <text class="t-lg" x="256" y="102">318 EGP</text>
+                  <text class="t-note" x="256" y="124">cash on delivery</text>
+                  <text class="t-note" x="256" y="140">order already marked paid</text>
+                </g>
+                <path class="arrow-money" d="M420 105 H460"></path>
+                <g>
+                  <rect class="node" x="460" y="45" width="180" height="120" rx="9"></rect>
+                  <text class="t-xs t-muted" x="476" y="70">CASH &amp; BANK</text>
+                  <text class="t-lg" x="476" y="102">318 EGP</text>
+                  <text class="t-note" x="476" y="124">cash received</text>
+                  <text class="t-note" x="476" y="140">no salesperson if guest</text>
+                </g>
+                <path class="arrow" d="M640 105 H680"></path>
+                <g>
+                  <rect class="node" x="680" y="45" width="200" height="120" rx="9"></rect>
+                  <text class="t-xs t-muted" x="696" y="70">BOOKS RECORD</text>
+                  <text class="t-note" x="696" y="96">Sales 318</text>
+                  <text class="t-note" x="696" y="114">VAT payable 28</text>
+                  <text class="t-note" x="696" y="132">Cost of goods sold</text>
+                  <text class="t-note" x="696" y="150">= batch cost × 2</text>
+                </g>
+                <text class="t-xs" x="20" y="198">The sale posts when the order is placed. The cash arrives later, but the books already show it as paid.</text>
+              </svg>
+            </div>
+            <div class="scenario-notes">
+              <h3>What to notice</h3>
+              <ul>
+                <li>VAT is 14% of the merchandise, not of delivery.</li>
+                <li>VAT is calculated before a promo code, so a 100% code still leaves VAT payable.</li>
+                <li>Delivery is a flat 90 EGP.</li>
+                <li>A refund would pay the item price only (100 EGP), not the customer’s full 159 EGP share.</li>
+                <li>Guest cash never reaches a daily cash report because there is no salesperson.</li>
+              </ul>
+              <div class="scenario-note">Owner decision Q5 asks whether a cash order should stay unpaid until the courier collects.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scenario-panel" role="tabpanel" id="panel-account" aria-labelledby="tab-account" hidden>
+          <div class="scenario-grid">
+            <div>
+              <svg class="diagram" viewBox="0 0 900 240" role="img" aria-labelledby="accExTitle accExDesc">
+                <title id="accExTitle">On-account example</title>
+                <desc id="accExDesc">Two units at 100 EGP with VAT at 14% make 228 EGP. The customer balance rises to 228. A later payment of 228 reduces the balance to zero, but the order remains unpaid.</desc>
+                <rect width="900" height="240" rx="12" fill="#EAF0EC"></rect>
+                <g>
+                  <rect class="node" x="20" y="40" width="190" height="120" rx="9"></rect>
+                  <text class="t-xs t-muted" x="36" y="65">ORDER</text>
+                  <text class="t-lg" x="36" y="97">228 EGP</text>
+                  <text class="t-note" x="36" y="119">2 × 100 goods</text>
+                  <text class="t-note" x="36" y="135">+ 28 VAT, no delivery</text>
+                </g>
+                <path class="arrow" d="M210 100 H250"></path>
+                <g>
+                  <rect class="node" x="250" y="40" width="190" height="120" rx="9"></rect>
+                  <text class="t-xs t-muted" x="266" y="65">CUSTOMER OWES</text>
+                  <text class="t-lg" x="266" y="97">228 EGP</text>
+                  <text class="t-note" x="266" y="119">credit limit checked</text>
+                  <text class="t-note" x="266" y="135">balance + 228 ≤ limit</text>
+                </g>
+                <path class="arrow-money" d="M440 100 H480"></path>
+                <g>
+                  <rect class="node" x="480" y="40" width="190" height="120" rx="9"></rect>
+                  <text class="t-xs t-muted" x="496" y="65">PAYMENT LATER</text>
+                  <text class="t-lg" x="496" y="97">228 EGP</text>
+                  <text class="t-note" x="496" y="119">cash, bank or cheque</text>
+                  <text class="t-note" x="496" y="135">reduces the balance</text>
+                </g>
+                <path class="arrow" d="M670 100 H710"></path>
+                <g>
+                  <rect class="node-soft" x="710" y="40" width="170" height="120" rx="9"></rect>
+                  <text class="t-xs t-muted" x="726" y="65">BALANCE</text>
+                  <text class="t-lg" x="726" y="97">0 EGP</text>
+                  <text class="t-note" x="726" y="119">order still shows</text>
+                  <text class="t-note" x="726" y="135">“unpaid”</text>
+                </g>
+                <text class="t-xs" x="20" y="202">The customer has paid, but the order status is not updated. The balance is the source of truth for what is owed.</text>
+              </svg>
+            </div>
+            <div class="scenario-notes">
+              <h3>What to notice</h3>
+              <ul>
+                <li>The credit check applies to on-account sales only. Cash sales are never checked.</li>
+                <li>A payment reduces the customer balance; it does not mark the order paid.</li>
+                <li>An overpayment creates a negative balance, which the next on-account order uses automatically.</li>
+                <li>There is no refund path for a negative balance today.</li>
+              </ul>
+              <div class="scenario-note">Owner decisions Q6 and Q9 cover credit-limit approval and negative balances.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scenario-panel" role="tabpanel" id="panel-return" aria-labelledby="tab-return" hidden>
+          <div class="scenario-grid">
+            <div>
+              <svg class="diagram" viewBox="0 0 900 300" role="img" aria-labelledby="retExTitle retExDesc">
+                <title id="retExTitle">Return and refund example</title>
+                <desc id="retExDesc">A customer paid 318 EGP for two units, or 159 per unit. Returning one unit refunds 100 EGP, the item price only. The other 59 EGP is VAT and delivery share and is not refunded.</desc>
+                <rect width="900" height="300" rx="12" fill="#EAF0EC"></rect>
+                <g>
+                  <rect class="node" x="20" y="35" width="260" height="100" rx="9"></rect>
+                  <text class="t-xs t-muted" x="36" y="60">CUSTOMER PAID</text>
+                  <text class="t-lg" x="36" y="90">318 EGP</text>
+                  <text class="t-note" x="36" y="112">two units, all-in = 159 each</text>
+                </g>
+                <path class="arrow" d="M280 85 H320"></path>
+                <g>
+                  <rect class="node" x="320" y="35" width="260" height="100" rx="9"></rect>
+                  <text class="t-xs t-muted" x="336" y="60">ONE UNIT RETURNED</text>
+                  <text class="t-lg" x="336" y="90">100 EGP</text>
+                  <text class="t-note" x="336" y="112">item price only</text>
+                </g>
+                <path class="arrow" d="M580 85 H620"></path>
+                <g>
+                  <rect class="node-teal" x="620" y="35" width="260" height="100" rx="9"></rect>
+                  <text class="t-xs t-muted" x="636" y="60">SETTLEMENT PATH</text>
+                  <text class="t-sm t-white" x="636" y="88">Cash refund, card refund</text>
+                  <text class="t-sm t-white" x="636" y="108">or account credit note</text>
+                </g>
+
+                <text class="t-xs t-muted" x="36" y="176">WHERE THE 159 EGP WENT</text>
+                <rect class="node-soft" x="36" y="190" width="300" height="34" rx="6"></rect>
+                <text class="t-xs" x="50" y="212">100 item (refunded)</text>
+                <rect class="node" x="336" y="190" width="120" height="34" rx="6"></rect>
+                <text class="t-xs" x="350" y="212">14 VAT</text>
+                <rect class="node" x="456" y="190" width="120" height="34" rx="6"></rect>
+                <text class="t-xs" x="470" y="212">45 delivery</text>
+                <text class="t-xs" x="600" y="212">← not refunded today</text>
+                <text class="t-xs" x="36" y="260">A discounted order can refund more than the order total, because refunds use the gross unit price.</text>
+                <text class="t-xs" x="36" y="278">Returns restock the order’s newest batch first, even if it has expired.</text>
+              </svg>
+            </div>
+            <div class="scenario-notes">
+              <h3>What to notice</h3>
+              <ul>
+                <li>Returns start only after delivery and need supervisor approval.</li>
+                <li>The website promises a 24-hour report window; the system has no deadline.</li>
+                <li>Guest returns settle in cash. On-account returns use a credit note.</li>
+                <li>Returned goods go back to the newest batch used, even if expired.</li>
+              </ul>
+              <div class="scenario-note">Owner decisions Q1 and Q3 ask what the return promise and the refund amount should be.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scenario-panel" role="tabpanel" id="panel-supplier" aria-labelledby="tab-supplier" hidden>
+          <div class="scenario-grid">
+            <div>
+              <svg class="diagram" viewBox="0 0 900 320" role="img" aria-labelledby="supExTitle supExDesc">
+                <title id="supExTitle">Supplier and manufacturer example</title>
+                <desc id="supExDesc">A supplier purchase of ten units at 100 EGP plus 140 VAT gives 1,140 owed. The batch cost is 100 per unit and the statement shows 1,000 before VAT. A manufacturer fee of 500 plus 70 VAT gives 570 owed; the statement shows 500 and the batch cost excludes the fee and VAT.</desc>
+                <rect width="900" height="320" rx="12" fill="#EAF0EC"></rect>
+
+                <text class="t-cap" x="24" y="34">Supplier purchase</text>
+                <g>
+                  <rect class="node" x="24" y="48" width="190" height="100" rx="9"></rect>
+                  <text class="t-xs t-muted" x="40" y="72">PURCHASE ORDER</text>
+                  <text class="t-lg" x="40" y="102">1,140 EGP</text>
+                  <text class="t-note" x="40" y="124">10 × 100 + 140 VAT</text>
+                </g>
+                <path class="arrow" d="M214 98 H250"></path>
+                <g>
+                  <rect class="node" x="250" y="48" width="190" height="100" rx="9"></rect>
+                  <text class="t-xs t-muted" x="266" y="72">BATCH COST</text>
+                  <text class="t-lg" x="266" y="102">100 / unit</text>
+                  <text class="t-note" x="266" y="124">excludes VAT</text>
+                </g>
+                <path class="arrow" d="M440 98 H476"></path>
+                <g>
+                  <rect class="node" x="476" y="48" width="190" height="100" rx="9"></rect>
+                  <text class="t-xs t-muted" x="492" y="72">BOOKS: STOCK</text>
+                  <text class="t-lg" x="492" y="102">1,140 EGP</text>
+                  <text class="t-note" x="492" y="124">includes VAT</text>
+                </g>
+                <path class="arrow" d="M666 98 H702"></path>
+                <g>
+                  <rect class="node" x="702" y="48" width="180" height="100" rx="9"></rect>
+                  <text class="t-xs t-muted" x="718" y="72">STATEMENT</text>
+                  <text class="t-lg" x="718" y="102">1,000 EGP</text>
+                  <text class="t-note" x="718" y="124">goods before VAT</text>
+                </g>
+
+                <line class="rule" x1="24" y1="178" x2="876" y2="178"></line>
+                <text class="t-cap" x="24" y="206">Manufacturer close-out</text>
+                <g>
+                  <rect class="node" x="24" y="220" width="190" height="80" rx="9"></rect>
+                  <text class="t-xs t-muted" x="40" y="244">FEE + VAT</text>
+                  <text class="t-lg" x="40" y="274">570 EGP</text>
+                </g>
+                <path class="arrow" d="M214 260 H250"></path>
+                <g>
+                  <rect class="node" x="250" y="220" width="190" height="80" rx="9"></rect>
+                  <text class="t-xs t-muted" x="266" y="244">BALANCE OWED</text>
+                  <text class="t-lg" x="266" y="274">570 EGP</text>
+                </g>
+                <path class="arrow" d="M440 260 H476"></path>
+                <g>
+                  <rect class="node" x="476" y="220" width="190" height="80" rx="9"></rect>
+                  <text class="t-xs t-muted" x="492" y="244">STATEMENT</text>
+                  <text class="t-lg" x="492" y="274">500 EGP</text>
+                </g>
+                <path class="arrow" d="M666 260 H702"></path>
+                <g>
+                  <rect class="node" x="702" y="220" width="180" height="80" rx="9"></rect>
+                  <text class="t-xs t-muted" x="718" y="244">BATCH COST</text>
+                  <text class="t-sm" x="718" y="274">excludes fee &amp; VAT</text>
+                </g>
+              </svg>
+            </div>
+            <div class="scenario-notes">
+              <h3>What to notice</h3>
+              <ul>
+                <li>Supplier statements and balances show different figures because VAT is treated differently.</li>
+                <li>The books add purchase VAT to stock value; the batch cost does not include it.</li>
+                <li>Manufacturer VAT and adjustments are owed but excluded from the finished batch cost.</li>
+                <li>Vendor payments are not linked to a specific purchase order.</li>
+              </ul>
+              <div class="scenario-note">Owner decision Q8 asks which figure the business should pay against.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scenario-panel" role="tabpanel" id="panel-vat" aria-labelledby="tab-vat" hidden>
+          <div class="scenario-grid">
+            <div>
+              <svg class="diagram" viewBox="0 0 900 260" role="img" aria-labelledby="vatExTitle vatExDesc">
+                <title id="vatExTitle">VAT and books example</title>
+                <desc id="vatExDesc">Sales VAT of 28 EGP sits in a tax account and needs a manual entry to clear. Purchase VAT of 140 EGP is added to stock cost and is not reclaimed. Returns do not reverse VAT automatically.</desc>
+                <rect width="900" height="260" rx="12" fill="#EAF0EC"></rect>
+                <g>
+                  <rect class="node" x="20" y="40" width="250" height="80" rx="9"></rect>
+                  <text class="t-xs t-muted" x="36" y="64">SALE</text>
+                  <text class="t-lg" x="36" y="94">VAT 28 EGP</text>
+                </g>
+                <path class="arrow-money" d="M270 80 H310"></path>
+                <g>
+                  <rect class="node-orange" x="310" y="40" width="250" height="80" rx="9"></rect>
+                  <text class="t-xs t-muted" x="326" y="64">TAX ACCOUNT</text>
+                  <text class="t-lg" x="326" y="94">28 EGP owed</text>
+                </g>
+                <path class="arrow-money" d="M560 80 H600" style="stroke-dasharray:5 4"></path>
+                <g>
+                  <rect class="node-grey" x="600" y="40" width="280" height="80" rx="9"></rect>
+                  <text class="t-xs t-muted" x="616" y="64">TO THE TAX AUTHORITY</text>
+                  <text class="t-note" x="616" y="88">No automatic payment today</text>
+                  <text class="t-note" x="616" y="104">manual bookkeeping entry only</text>
+                </g>
+
+                <g>
+                  <rect class="node" x="20" y="150" width="250" height="80" rx="9"></rect>
+                  <text class="t-xs t-muted" x="36" y="174">PURCHASE</text>
+                  <text class="t-lg" x="36" y="204">VAT 140 EGP</text>
+                </g>
+                <path class="arrow" d="M270 190 H310"></path>
+                <g>
+                  <rect class="node" x="310" y="150" width="250" height="80" rx="9"></rect>
+                  <text class="t-xs t-muted" x="326" y="174">STOCK COST</text>
+                  <text class="t-lg" x="326" y="204">added, not reclaimed</text>
+                </g>
+                <path class="arrow" d="M560 190 H600"></path>
+                <g>
+                  <rect class="node-soft" x="600" y="150" width="280" height="80" rx="9"></rect>
+                  <text class="t-xs t-muted" x="616" y="174">COST OF GOODS SOLD</text>
+                  <text class="t-note" x="616" y="198">The batch cost excludes VAT,</text>
+                  <text class="t-note" x="616" y="214">so the books and the batch differ</text>
+                </g>
+                <text class="t-xs" x="20" y="254">A return does not reverse the VAT portion automatically.</text>
+              </svg>
+            </div>
+            <div class="scenario-notes">
+              <h3>What to notice</h3>
+              <ul>
+                <li>Sales VAT is recorded as a liability, but nothing pays it automatically.</li>
+                <li>Purchase VAT is added to stock value and is not reclaimed.</li>
+                <li>Cash and card refunds reverse sales revenue but not VAT.</li>
+                <li>An accountant must post a manual entry to clear the tax account.</li>
+              </ul>
+              <div class="scenario-note">Owner decisions Q11–Q13 ask what VAT treatment and numbering the accountant requires.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3 mt-16">
+        <div class="callout">
+          <svg aria-hidden="true"><use href="#i-receipt"></use></svg>
+          <div><strong>Credit note.</strong> A document that reduces what an on-account customer owes. It is drafted, issued (which reverses revenue and the receivable), then applied in full. It is not a cash refund.</div>
+        </div>
+        <div class="callout">
+          <svg aria-hidden="true"><use href="#i-bank"></use></svg>
+          <div><strong>Cash vs profit.</strong> Cash is money in the bank. Profit is sales minus costs. Stock, unpaid supplier bills and customer credit all sit between the two.</div>
+        </div>
+        <div class="callout warn">
+          <svg aria-hidden="true"><use href="#i-refresh"></use></svg>
+          <div><strong>Refunds are not symmetrical.</strong> A refund pays the item price only. It excludes VAT, delivery, line discounts and promo codes, so it can be less than the customer paid or, on a discounted order, more than the order total.</div>
+        </div>
+      </div>
+
+      <details class="explain diagram-help">
+        <summary>Who pays whom, in plain language</summary>
+        <div class="explain-body">
+          <ul>
+            <li><strong>Customer → Ahoy:</strong> cash on delivery, bank transfer or cheque. On-account customers can pay later against their balance.</li>
+            <li><strong>Ahoy → customer:</strong> cash or card refunds, or a credit note for an on-account return. There is no refund path for a negative (prepaid) balance.</li>
+            <li><strong>Ahoy → supplier:</strong> cash, bank transfer or cheque. The payment reduces the balance but is not tied to a specific purchase order.</li>
+            <li><strong>Ahoy → manufacturer:</strong> cash, bank transfer or cheque. The balance includes the fee, VAT and adjustments; the statement shows the fee only.</li>
+            <li><strong>Ahoy → tax authority:</strong> nothing automatic. VAT collected on sales sits in a tax account until someone posts a manual entry.</li>
+            <li><strong>Everything → books:</strong> sales, purchases, payments, returns, production close-outs, disposals and samples post balanced entries. Manual stock adjustments and transfers do not.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- 07 — TEAM -->
+    <section class="guide-section" id="team" aria-labelledby="team-title">
+      <div class="section-head">
+        <div class="section-index">07</div>
+        <div>
+          <h2 id="team-title">Employees and responsibilities</h2>
+          <p class="section-lede">Seven fixed roles run the business. Each has a clear area; some also approve important actions. No technical permission codes — just who does what.</p>
+        </div>
+      </div>
+      <div class="diagram-card">
+        <div class="diagram-topbar">
+          <span class="diagram-label">Responsibility map</span>
+          <span class="hint">Seven fixed roles · one owner</span>
+        </div>
+        <div class="diagram-scroll wide">
+          <svg class="diagram" viewBox="0 0 1480 700" role="img" aria-labelledby="teamTitle teamDesc">
+            <title id="teamTitle">Who does what in the Ahoy team</title>
+            <desc id="teamDesc">The owner sets the rules and reviews reports. The admin runs the whole system. Supervisors approve returns, disposals, samples, credit limits and the supervisor close-out step. Coordinators create orders and customers. Salespeople serve their own customers and submit daily cash. Accountants keep the books and approve the accountant close-out step. Storekeepers handle stock and production orders. HR handles staff records, attendance and performance.</desc>
+
+            <rect class="bg" width="1480" height="700" rx="18"></rect>
+            <text class="t-cap" x="60" y="44">The team</text>
+            <line class="rule" x1="140" y1="40" x2="1420" y2="40"></line>
+
+            <!-- Owner -->
+            <g>
+              <rect class="node-dark" x="590" y="58" width="300" height="90" rx="10"></rect>
+              <use href="#i-anchor" x="610" y="76" width="20" height="20" class="icon-white"></use>
+              <text class="t t-white" x="642" y="92">Owner</text>
+              <text class="t-note t-white-soft" x="610" y="116">sets the rules · reviews reports</text>
+              <text class="t-note t-white-soft" x="610" y="132">owns the 15 decisions</text>
+            </g>
+
+            <path class="arrow" d="M740 148 V180"></path>
+
+            <!-- Admin -->
+            <g>
+              <rect class="node-teal" x="590" y="180" width="300" height="100" rx="10"></rect>
+              <use href="#i-lock" x="610" y="198" width="20" height="20" class="icon-white"></use>
+              <text class="t t-white" x="642" y="214">Admin</text>
+              <text class="t-note t-white-soft" x="610" y="238">runs users, settings, products,</text>
+              <text class="t-note t-white-soft" x="610" y="254">suppliers and production</text>
+              <text class="t-note t-white-soft" x="610" y="270">can approve every request</text>
+            </g>
+
+            <!-- Bus -->
+            <path class="connector" d="M740 280 V320"></path>
+            <line class="connector" x1="140" y1="320" x2="1340" y2="320"></line>
+            <path class="connector" d="M140 320 V370"></path>
+            <path class="connector" d="M380 320 V370"></path>
+            <path class="connector" d="M620 320 V370"></path>
+            <path class="connector" d="M860 320 V370"></path>
+            <path class="connector" d="M1100 320 V370"></path>
+            <path class="connector" d="M1340 320 V370"></path>
+            <text class="t-xs t-halo" x="750" y="310">sets up users, roles and settings</text>
+
+            <!-- Roles -->
+            <g>
+              <rect class="node" x="30" y="370" width="220" height="250" rx="10"></rect>
+              <use href="#i-shield" x="46" y="386" width="18" height="18" class="icon"></use>
+              <text class="t-step" x="72" y="400">Supervisor</text>
+              <text class="t-xs t-muted" x="46" y="424">APPROVALS &amp; REVIEW</text>
+              <text class="t-note" x="46" y="450">Approves returns,</text>
+              <text class="t-note" x="46" y="466">disposals, samples,</text>
+              <text class="t-note" x="46" y="482">credit limits and the</text>
+              <text class="t-note" x="46" y="498">supervisor close-out.</text>
+              <text class="t-note" x="46" y="522">Reviews daily cash.</text>
+              <text class="t-note" x="46" y="538">Sees all orders.</text>
+              <rect class="pill-orange" x="46" y="570" width="126" height="28" rx="14"></rect>
+              <text class="t-xs" x="60" y="589">Can approve</text>
+            </g>
+
+            <g>
+              <rect class="node" x="270" y="370" width="220" height="250" rx="10"></rect>
+              <use href="#i-route" x="286" y="386" width="18" height="18" class="icon"></use>
+              <text class="t-step" x="312" y="400">Coordinator</text>
+              <text class="t-xs t-muted" x="286" y="424">ORDERS &amp; CUSTOMERS</text>
+              <text class="t-note" x="286" y="450">Creates and updates</text>
+              <text class="t-note" x="286" y="466">orders, customers and</text>
+              <text class="t-note" x="286" y="482">customer payments.</text>
+              <text class="t-note" x="286" y="506">Schedules follow-ups.</text>
+              <text class="t-note" x="286" y="522">Submits returns and</text>
+              <text class="t-note" x="286" y="538">credit-limit requests.</text>
+              <rect class="pill" x="286" y="570" width="126" height="28" rx="14"></rect>
+              <text class="t-xs" x="300" y="589">No approvals</text>
+            </g>
+
+            <g>
+              <rect class="node" x="510" y="370" width="220" height="250" rx="10"></rect>
+              <use href="#i-user" x="526" y="386" width="18" height="18" class="icon"></use>
+              <text class="t-step" x="552" y="400">Salesperson</text>
+              <text class="t-xs t-muted" x="526" y="424">FIELD SALES</text>
+              <text class="t-note" x="526" y="450">Orders for own</text>
+              <text class="t-note" x="526" y="466">customers.</text>
+              <text class="t-note" x="526" y="490">Customer payments,</text>
+              <text class="t-note" x="526" y="506">visits and daily cash.</text>
+              <text class="t-note" x="526" y="530">Sees own orders and</text>
+              <text class="t-note" x="526" y="546">assigned customers.</text>
+              <rect class="pill" x="526" y="570" width="126" height="28" rx="14"></rect>
+              <text class="t-xs" x="540" y="589">No approvals</text>
+            </g>
+
+            <g>
+              <rect class="node" x="750" y="370" width="220" height="250" rx="10"></rect>
+              <use href="#i-book" x="766" y="386" width="18" height="18" class="icon"></use>
+              <text class="t-step" x="792" y="400">Accountant</text>
+              <text class="t-xs t-muted" x="766" y="424">BOOKS &amp; MONEY</text>
+              <text class="t-note" x="766" y="450">Keeps the books and</text>
+              <text class="t-note" x="766" y="466">journals.</text>
+              <text class="t-note" x="766" y="490">Issues credit notes.</text>
+              <text class="t-note" x="766" y="506">Pays suppliers and</text>
+              <text class="t-note" x="766" y="522">manufacturers.</text>
+              <text class="t-note" x="766" y="546">Exports reports.</text>
+              <rect class="pill-orange" x="766" y="570" width="126" height="28" rx="14"></rect>
+              <text class="t-xs" x="780" y="589">Can approve</text>
+            </g>
+
+            <g>
+              <rect class="node" x="990" y="370" width="220" height="250" rx="10"></rect>
+              <use href="#i-box" x="1006" y="386" width="18" height="18" class="icon"></use>
+              <text class="t-step" x="1032" y="400">Storekeeper</text>
+              <text class="t-xs t-muted" x="1006" y="424">STOCK &amp; PRODUCTION</text>
+              <text class="t-note" x="1006" y="450">Receives stock and</text>
+              <text class="t-note" x="1006" y="466">creates batches.</text>
+              <text class="t-note" x="1006" y="490">Adjusts and transfers</text>
+              <text class="t-note" x="1006" y="506">stock.</text>
+              <text class="t-note" x="1006" y="530">Assigns trunk stock.</text>
+              <text class="t-note" x="1006" y="546">Creates production orders.</text>
+              <rect class="pill" x="1006" y="570" width="156" height="28" rx="14"></rect>
+              <text class="t-xs" x="1020" y="589">Submits requests</text>
+            </g>
+
+            <g>
+              <rect class="node" x="1230" y="370" width="220" height="250" rx="10"></rect>
+              <use href="#i-users" x="1246" y="386" width="18" height="18" class="icon"></use>
+              <text class="t-step" x="1272" y="400">HR</text>
+              <text class="t-xs t-muted" x="1246" y="424">PEOPLE</text>
+              <text class="t-note" x="1246" y="450">Staff directory and</text>
+              <text class="t-note" x="1246" y="466">attendance.</text>
+              <text class="t-note" x="1246" y="490">Activity timeline.</text>
+              <text class="t-note" x="1246" y="506">Eight performance</text>
+              <text class="t-note" x="1246" y="522">measures.</text>
+              <text class="t-note" x="1246" y="546">No payroll or leave.</text>
+              <rect class="pill" x="1246" y="570" width="126" height="28" rx="14"></rect>
+              <text class="t-xs" x="1260" y="589">HR only</text>
+            </g>
+
+            <text class="t-xs" x="30" y="660">Roles are fixed. A person can be given extra permissions or have one removed. There is no separate manufacturing role — production is done by an admin.</text>
+          </svg>
+        </div>
+        <div class="diagram-caption">
+          <span>The owner sets direction; the admin runs the system; six specialist roles run the work.</span>
+          <span>No technical permission codes shown</span>
+        </div>
+      </div>
+
+      <div class="diagram-card mt-16">
+        <div class="diagram-topbar">
+          <span class="diagram-label">Approval map</span>
+          <span class="hint">Who signs off important actions</span>
+        </div>
+        <div class="diagram-scroll wide">
+          <svg class="diagram" viewBox="0 0 1480 620" role="img" aria-labelledby="apprTitle apprDesc">
+            <title id="apprTitle">Which roles approve which actions</title>
+            <desc id="apprDesc">Credit limit increases can be approved by a supervisor, accountant or admin. Returns, disposals and samples need a supervisor or admin. Production close-out needs both a supervisor and an accountant, and an admin can hold both steps. Daily cash reports are reviewed by a supervisor. Staff roles and permissions are changed by an admin. Purchase orders and supplier payments need no approval.</desc>
+
+            <rect class="bg" width="1480" height="620" rx="18"></rect>
+            <text class="t-cap" x="60" y="48">Request</text>
+            <text class="t-cap" x="400" y="48">Who approves</text>
+            <text class="t-cap" x="1010" y="48">Result</text>
+
+            <!-- Row 1: credit limit -->
+            <g>
+              <rect class="node" x="60" y="72" width="300" height="46" rx="8"></rect>
+              <text class="t-sm" x="76" y="100">Credit-limit increase</text>
+              <path class="arrow" d="M360 95 H400"></path>
+              <rect class="pill" x="400" y="72" width="160" height="46" rx="8"></rect>
+              <text class="t-xs" x="416" y="100">Supervisor</text>
+              <text class="t-xs" x="580" y="100">or</text>
+              <rect class="pill" x="610" y="72" width="160" height="46" rx="8"></rect>
+              <text class="t-xs" x="626" y="100">Accountant</text>
+              <text class="t-xs" x="790" y="100">or</text>
+              <rect class="pill" x="820" y="72" width="160" height="46" rx="8"></rect>
+              <text class="t-xs" x="836" y="100">Admin</text>
+              <path class="arrow" d="M980 95 H1010"></path>
+              <rect class="node-soft" x="1010" y="72" width="410" height="46" rx="8"></rect>
+              <text class="t-xs" x="1026" y="100">Limit changes; the request records the reason</text>
+            </g>
+
+            <!-- Row 2: return -->
+            <g>
+              <rect class="node" x="60" y="132" width="300" height="46" rx="8"></rect>
+              <text class="t-sm" x="76" y="160">Customer return</text>
+              <path class="arrow" d="M360 155 H400"></path>
+              <rect class="pill" x="400" y="132" width="160" height="46" rx="8"></rect>
+              <text class="t-xs" x="416" y="160">Supervisor</text>
+              <text class="t-xs" x="580" y="160">or</text>
+              <rect class="pill" x="610" y="132" width="160" height="46" rx="8"></rect>
+              <text class="t-xs" x="626" y="160">Admin</text>
+              <path class="arrow" d="M770 155 H1010"></path>
+              <rect class="node-soft" x="1010" y="132" width="410" height="46" rx="8"></rect>
+              <text class="t-xs" x="1026" y="160">Stock returns; cash, card or credit note</text>
+            </g>
+
+            <!-- Row 3: disposal -->
+            <g>
+              <rect class="node" x="60" y="192" width="300" height="46" rx="8"></rect>
+              <text class="t-sm" x="76" y="220">Stock disposal</text>
+              <path class="arrow" d="M360 215 H400"></path>
+              <rect class="pill" x="400" y="192" width="160" height="46" rx="8"></rect>
+              <text class="t-xs" x="416" y="220">Supervisor</text>
+              <text class="t-xs" x="580" y="220">or</text>
+              <rect class="pill" x="610" y="192" width="160" height="46" rx="8"></rect>
+              <text class="t-xs" x="626" y="220">Admin</text>
+              <path class="arrow" d="M770 215 H1010"></path>
+              <rect class="node-soft" x="1010" y="192" width="410" height="46" rx="8"></rect>
+              <text class="t-xs" x="1026" y="220">Exact batch written off; loss posted</text>
+            </g>
+
+            <!-- Row 4: sample -->
+            <g>
+              <rect class="node" x="60" y="252" width="300" height="46" rx="8"></rect>
+              <text class="t-sm" x="76" y="280">Free sample</text>
+              <path class="arrow" d="M360 275 H400"></path>
+              <rect class="pill" x="400" y="252" width="160" height="46" rx="8"></rect>
+              <text class="t-xs" x="416" y="280">Supervisor</text>
+              <text class="t-xs" x="580" y="280">or</text>
+              <rect class="pill" x="610" y="252" width="160" height="46" rx="8"></rect>
+              <text class="t-xs" x="626" y="280">Admin</text>
+              <path class="arrow" d="M770 275 H1010"></path>
+              <rect class="node-soft" x="1010" y="252" width="410" height="46" rx="8"></rect>
+              <text class="t-xs" x="1026" y="280">Stock down; marketing expense posted</text>
+            </g>
+
+            <!-- Row 5: close-out -->
+            <g>
+              <rect class="node" x="60" y="312" width="300" height="46" rx="8"></rect>
+              <text class="t-sm" x="76" y="340">Production close-out</text>
+              <path class="arrow" d="M360 335 H400"></path>
+              <rect class="pill-orange" x="400" y="312" width="160" height="46" rx="8"></rect>
+              <text class="t-xs" x="416" y="340">Supervisor</text>
+              <text class="t-sm" x="580" y="340">+</text>
+              <rect class="pill-orange" x="600" y="312" width="160" height="46" rx="8"></rect>
+              <text class="t-xs" x="616" y="340">Accountant</text>
+              <path class="arrow" d="M760 335 H1010"></path>
+              <rect class="node-soft" x="1010" y="312" width="410" height="46" rx="8"></rect>
+              <text class="t-xs" x="1026" y="340">Both required; admin can hold both steps</text>
+            </g>
+
+            <!-- Row 6: daily cash -->
+            <g>
+              <rect class="node" x="60" y="372" width="300" height="46" rx="8"></rect>
+              <text class="t-sm" x="76" y="400">Daily cash report</text>
+              <path class="arrow" d="M360 395 H400"></path>
+              <rect class="pill" x="400" y="372" width="160" height="46" rx="8"></rect>
+              <text class="t-xs" x="416" y="400">Supervisor</text>
+              <path class="arrow" d="M560 395 H1010"></path>
+              <rect class="node-soft" x="1010" y="372" width="410" height="46" rx="8"></rect>
+              <text class="t-xs" x="1026" y="400">Reviewed; flagged above 50 EGP difference</text>
+            </g>
+
+            <!-- Row 7: users -->
+            <g>
+              <rect class="node" x="60" y="432" width="300" height="46" rx="8"></rect>
+              <text class="t-sm" x="76" y="460">Staff roles &amp; permissions</text>
+              <path class="arrow" d="M360 455 H400"></path>
+              <rect class="pill" x="400" y="432" width="160" height="46" rx="8"></rect>
+              <text class="t-xs" x="416" y="460">Admin</text>
+              <path class="arrow" d="M560 455 H1010"></path>
+              <rect class="node-soft" x="1010" y="432" width="410" height="46" rx="8"></rect>
+              <text class="t-xs" x="1026" y="460">Access changed; every role except HR sees requests</text>
+            </g>
+
+            <!-- Row 8: purchases -->
+            <g>
+              <rect class="node" x="60" y="492" width="300" height="46" rx="8"></rect>
+              <text class="t-sm" x="76" y="520">Purchase orders &amp; supplier payments</text>
+              <path class="arrow" d="M360 515 H1010"></path>
+              <rect class="node-grey" x="400" y="492" width="410" height="46" rx="8"></rect>
+              <text class="t-xs" x="416" y="520">No approval required</text>
+              <rect class="node-soft" x="1010" y="492" width="410" height="46" rx="8"></rect>
+              <text class="t-xs" x="1026" y="520">Recorded directly; no second signature</text>
+            </g>
+
+            <text class="t-xs" x="60" y="586">A person can approve their own return today. A rejected production close-out cannot be resubmitted. Every role except HR can see every approval request.</text>
+          </svg>
+        </div>
+        <div class="diagram-caption">
+          <span>Approvals are about control, not seniority. Some actions still have no second signature.</span>
+          <span>“Or” = any one · “+” = both</span>
+        </div>
+      </div>
+
+      <div class="grid-3 mt-16">
+        <div class="callout">
+          <svg aria-hidden="true"><use href="#i-users"></use></svg>
+          <div><strong>Seven fixed roles.</strong> Admin, supervisor, coordinator, salesperson, accountant, storekeeper and HR. Roles cannot be edited; extra permissions can be added to one person.</div>
+        </div>
+        <div class="callout warn">
+          <svg aria-hidden="true"><use href="#i-shield"></use></svg>
+          <div><strong>Broad visibility.</strong> Salespeople see only their own orders, but customer records, stock, reports and approval requests are much more widely visible than the role names suggest.</div>
+        </div>
+        <div class="callout risk">
+          <svg aria-hidden="true"><use href="#i-alert"></use></svg>
+          <div><strong>Control gaps.</strong> A person can approve their own return. An admin can hold both production close-out steps. Purchase orders and supplier payments need no approval.</div>
+        </div>
+      </div>
+
+      <details class="explain diagram-help">
+        <summary>How to read the responsibility map</summary>
+        <div class="explain-body">
+          <ul>
+            <li><strong>Owner:</strong> not a day-to-day role. Sets the rules, reviews the reports and owns the 15 decisions.</li>
+            <li><strong>Admin:</strong> the only role that can change users, roles and settings. Can approve every request and does production today because there is no manufacturing role.</li>
+            <li><strong>Supervisor:</strong> the main approval role for returns, disposals, samples, credit limits and the supervisor close-out step. Also reviews daily cash.</li>
+            <li><strong>Coordinator:</strong> keeps orders and customers moving; can create and update, but cannot approve.</li>
+            <li><strong>Salesperson:</strong> owns the customer relationship in the field: orders, payments, visits and daily cash. Sees only their own orders and assigned customers. Cannot assign or return their own trunk stock; the storekeeper or admin does. A visit records the phone’s location: within 500 m is verified, and a farther visit must be flagged with a reason.</li>
+            <li><strong>Accountant:</strong> keeps the books, issues credit notes, pays suppliers and manufacturers, and approves the accountant close-out step.</li>
+            <li><strong>Storekeeper:</strong> receives, moves and adjusts stock, assigns trunks and creates production orders. Submits disposal requests.</li>
+            <li><strong>HR:</strong> staff records, attendance, activity and performance. No payroll, leave or shift management.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- 08 — DECISIONS -->
+    <section class="guide-section" id="decisions" aria-labelledby="decisions-title">
+      <div class="section-head">
+        <div class="section-index">08</div>
+        <div>
+          <h2 id="decisions-title">The owner’s 15 decisions</h2>
+          <p class="section-lede">These are the choices that change what customers are promised, what is charged, or what the law requires. They are grouped by subject; each shows today’s behaviour, what needs attention, and the decision itself.</p>
+        </div>
+      </div>
+      <div class="decision-banner">
+        <span class="decision-count">15</span>
+        <div><strong>questions need your answer.</strong> None are recorded yet — the Decision and Customer notes columns were blank when this guide was checked on 27 November 2026.</div>
+        <div style="margin-left:auto;font-size:11px;color:var(--muted);">No answers are suggested here. Your answer sets the rule.</div>
+      </div>
+
+      <div class="decision-group">
+        <div class="decision-group-head">
+          <span class="group-icon"><svg aria-hidden="true"><use href="#i-chat"></use></svg></span>
+          <h3>Customer promises</h3>
+          <span class="group-count">Q1–Q3 · 3 decisions</span>
+        </div>
+        <div class="decision-list">
+
+          <article class="decision-card">
+            <div class="decision-head">
+              <span class="qnum">Q1</span>
+              <h4>Returns: the 24-hour promise, and what a refund actually pays</h4>
+              <span class="decision-tag">Website promise</span>
+            </div>
+            <div class="decision-flow">
+              <div class="d-step"><span class="d-step-label">What happens today</span><p>The Returns page says “report within 24 hours”, accepts only damaged or wrong items, and offers a replacement, store credit or refund.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step attention"><span class="d-step-label">What needs attention</span><p>The system has no deadline and no replacement or store-credit path. A refund pays the item price only — not VAT, delivery, discounts or the promo-code share.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step decide"><span class="d-step-label">What you need to decide</span><p>(a) Enforce 24 hours, change the promise, or remove it? (b) Should a refund be what the customer actually paid for those units?</p></div>
+            </div>
+          </article>
+
+          <article class="decision-card">
+            <div class="decision-head">
+              <span class="qnum">Q2</span>
+              <h4>Delivery: the promise, the fee and the timing</h4>
+              <span class="decision-tag">Website promise</span>
+            </div>
+            <div class="decision-flow">
+              <div class="d-step"><span class="d-step-label">What happens today</span><p>The website says “We deliver within Egypt”, fees are calculated by location, 1–3 days in Cairo and 3–7 days outside. The system charges one flat 90 EGP to any address.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step attention"><span class="d-step-label">What needs attention</span><p>The 15-city list is only a dropdown; the system does not check the city. Customers can be promised a fee and a speed the system does not apply.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step decide"><span class="d-step-label">What you need to decide</span><p>Which should change: the website text, the fee rules, or both?</p></div>
+            </div>
+          </article>
+
+          <article class="decision-card">
+            <div class="decision-head">
+              <span class="qnum">Q3</span>
+              <h4>Returned food and expired batches</h4>
+              <span class="decision-tag">Food safety</span>
+            </div>
+            <div class="decision-flow">
+              <div class="d-step"><span class="d-step-label">What happens today</span><p>Returned goods go back into the newest batch the order used — even if that batch has expired. There they stay unsellable.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step attention"><span class="d-step-label">What needs attention</span><p>Expired stock can re-enter inventory and distort stock counts and cost of goods sold.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step decide"><span class="d-step-label">What you need to decide</span><p>Should expired goods be accepted back into stock at all?</p></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="decision-group">
+        <div class="decision-group-head">
+          <span class="group-icon"><svg aria-hidden="true"><use href="#i-coins"></use></svg></span>
+          <h3>Payments and money</h3>
+          <span class="group-count">Q4–Q9 · 6 decisions</span>
+        </div>
+        <div class="decision-list">
+
+          <article class="decision-card">
+            <div class="decision-head">
+              <span class="qnum">Q4</span>
+              <h4>Online card payment through Paymob</h4>
+              <span class="decision-tag">High risk</span>
+            </div>
+            <div class="decision-flow">
+              <div class="d-step"><span class="d-step-label">What happens today</span><p>The card path is built but hidden. Checkout offers cash on delivery only. It has been tested against a simulation, never the real Paymob service.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step attention"><span class="d-step-label">What needs attention</span><p>If switched on today: a charged card can leave no order; the page stops checking after about ten seconds; a late payment is refused and not refunded; some totals can never be marked paid; unknown payments cannot be reconciled; a card refund can go through while the books show nothing; a discounted order can refund more than its total.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step decide"><span class="d-step-label">What you need to decide</span><p>(a) Fix the failures and turn it on, keep it off, or remove it? (b) If you turn it on, is a behind-the-scenes switch plus Paymob’s signed confirmation an acceptable proof of payment?</p></div>
+            </div>
+          </article>
+
+          <article class="decision-card">
+            <div class="decision-head">
+              <span class="qnum">Q5</span>
+              <h4>Cash orders are marked paid before the courier collects</h4>
+              <span class="decision-tag">Cash control</span>
+            </div>
+            <div class="decision-flow">
+              <div class="d-step"><span class="d-step-label">What happens today</span><p>A cash order is recorded as paid when it is placed; the courier collects later. Guest cash has no salesperson and never appears in a daily cash report.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step attention"><span class="d-step-label">What needs attention</span><p>The books show cash received before it is. A cancelled cash order also keeps its paid marker.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step decide"><span class="d-step-label">What you need to decide</span><p>Keep paid-at-placement, or mark the order unpaid until the cash is collected?</p></div>
+            </div>
+          </article>
+
+          <article class="decision-card">
+            <div class="decision-head">
+              <span class="qnum">Q6</span>
+              <h4>Credit limits can be changed without approval</h4>
+              <span class="decision-tag">Credit control</span>
+            </div>
+            <div class="decision-flow">
+              <div class="d-step"><span class="d-step-label">What happens today</span><p>Anyone who can create or edit a customer can change the credit limit, with no approval. A separate approval request exists, but the limit can be edited directly and bypass it.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step attention"><span class="d-step-label">What needs attention</span><p>A salesperson can raise a customer’s limit when creating the customer. One person can extend credit without a second check.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step decide"><span class="d-step-label">What you need to decide</span><p>Should every credit-limit change need approval?</p></div>
+            </div>
+          </article>
+
+          <article class="decision-card">
+            <div class="decision-head">
+              <span class="qnum">Q7</span>
+              <h4>Promo codes: what a 100% code covers, and the maximum discount</h4>
+              <span class="decision-tag">Pricing</span>
+            </div>
+            <div class="decision-flow">
+              <div class="d-step"><span class="d-step-label">What happens today</span><p>A 100% promo code still leaves VAT and delivery payable. A fixed-amount code can be changed to a percentage above 100%, and its type can be changed after it has been used.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step attention"><span class="d-step-label">What needs attention</span><p>A “free” code is not free to the customer. A code can also be configured to discount more than intended.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step decide"><span class="d-step-label">What you need to decide</span><p>(a) Should a 100% code still leave VAT and delivery payable? (b) What is the largest discount a code may give?</p></div>
+            </div>
+          </article>
+
+          <article class="decision-card">
+            <div class="decision-head">
+              <span class="qnum">Q8</span>
+              <h4>Which figure do you pay a supplier or manufacturer?</h4>
+              <span class="decision-tag">Payables</span>
+            </div>
+            <div class="decision-flow">
+              <div class="d-step"><span class="d-step-label">What happens today</span><p>For a supplier, the statement shows goods before VAT, while the balance you owe includes VAT. For a manufacturer, the statement shows the fee only, while the balance includes VAT and adjustments.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step attention"><span class="d-step-label">What needs attention</span><p>The statement and the payable disagree. Paying one figure can leave a phantom balance or an overpayment.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step decide"><span class="d-step-label">What you need to decide</span><p>Which figure should be the one you pay against — for suppliers, and for manufacturers?</p></div>
+            </div>
+          </article>
+
+          <article class="decision-card">
+            <div class="decision-head">
+              <span class="qnum">Q9</span>
+              <h4>Negative customer balances: prepayment or refund?</h4>
+              <span class="decision-tag">Customer money</span>
+            </div>
+            <div class="decision-flow">
+              <div class="d-step"><span class="d-step-label">What happens today</span><p>An overpayment gives a customer a negative balance. The next on-account order uses it automatically. There is no refund path.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step attention"><span class="d-step-label">What needs attention</span><p>Customer money can sit as credit indefinitely, with no way to pay it back.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step decide"><span class="d-step-label">What you need to decide</span><p>Is a negative balance a supported prepayment? Should there also be a way to refund it?</p></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="decision-group">
+        <div class="decision-group-head">
+          <span class="group-icon"><svg aria-hidden="true"><use href="#i-scale"></use></svg></span>
+          <h3>Tax and legal</h3>
+          <span class="group-count">Q10–Q14 · 5 decisions</span>
+        </div>
+        <div class="decision-list">
+
+          <article class="decision-card">
+            <div class="decision-head">
+              <span class="qnum">Q10</span>
+              <h4>What prints on an invoice</h4>
+              <span class="decision-tag">Invoicing</span>
+            </div>
+            <div class="decision-flow">
+              <div class="d-step"><span class="d-step-label">What happens today</span><p>The company tax ID is stored but never printed. The guest invoice shows the name only, not phone or address. Staff names and emails can appear on the public invoice. Payment terms print only on invoices.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step attention"><span class="d-step-label">What needs attention</span><p>An invoice can be incomplete for tax purposes, or expose staff details to the customer.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step decide"><span class="d-step-label">What you need to decide</span><p>Which of these should change?</p></div>
+            </div>
+          </article>
+
+          <article class="decision-card">
+            <div class="decision-head">
+              <span class="qnum">Q11</span>
+              <h4>VAT on a manufacturing close-out</h4>
+              <span class="decision-tag">VAT</span>
+            </div>
+            <div class="decision-flow">
+              <div class="d-step"><span class="d-step-label">What happens today</span><p>VAT charged by the manufacturer is added to what you owe them when the production order closes.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step attention"><span class="d-step-label">What needs attention</span><p>It is not clear that this VAT is truly owed to the manufacturer rather than to the tax authority.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step decide"><span class="d-step-label">What you need to decide</span><p>Confirm with your accountant whether that VAT is payable to the manufacturer.</p></div>
+            </div>
+          </article>
+
+          <article class="decision-card">
+            <div class="decision-head">
+              <span class="qnum">Q12</span>
+              <h4>VAT on purchases, sales and returns</h4>
+              <span class="decision-tag">VAT</span>
+            </div>
+            <div class="decision-flow">
+              <div class="d-step"><span class="d-step-label">What happens today</span><p>Purchase and manufacturing VAT is added to stock cost or treated as an expense, not reclaimed. Sales VAT sits in a tax account; nothing pays it or reverses it on a return.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step attention"><span class="d-step-label">What needs attention</span><p>VAT cash flow and compliance depend on this treatment. A manual entry is the only way to clear the tax account today.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step decide"><span class="d-step-label">What you need to decide</span><p>Should purchase VAT be recoverable? Should the system file and remit sales VAT, and reverse the VAT portion on a return? Answer with your accountant.</p></div>
+            </div>
+          </article>
+
+          <article class="decision-card">
+            <div class="decision-head">
+              <span class="qnum">Q13</span>
+              <h4>Gap-free numbering</h4>
+              <span class="decision-tag">Audit</span>
+            </div>
+            <div class="decision-flow">
+              <div class="d-step"><span class="d-step-label">What happens today</span><p>Orders and purchase orders are numbered with a prefix plus six digits. A number can skip when a transaction is rolled back.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step attention"><span class="d-step-label">What needs attention</span><p>Tax or audit rules may require a continuous, gap-free sequence.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step decide"><span class="d-step-label">What you need to decide</span><p>Does your accountant require gap-free numbering? Answer with your accountant.</p></div>
+            </div>
+          </article>
+
+          <article class="decision-card">
+            <div class="decision-head">
+              <span class="qnum">Q14</span>
+              <h4>Arabic invoices and receipts</h4>
+              <span class="decision-tag">Documents</span>
+            </div>
+            <div class="decision-flow">
+              <div class="d-step"><span class="d-step-label">What happens today</span><p>Generated PDFs use a font that cannot render Arabic correctly.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step attention"><span class="d-step-label">What needs attention</span><p>Arabic invoices or receipts may be required for customers or for tax.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step decide"><span class="d-step-label">What you need to decide</span><p>Are Arabic invoices or receipts required? Answer with your accountant.</p></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="decision-group">
+        <div class="decision-group-head">
+          <span class="group-icon"><svg aria-hidden="true"><use href="#i-lock"></use></svg></span>
+          <h3>Privacy and security</h3>
+          <span class="group-count">Q15 · 1 decision</span>
+        </div>
+        <div class="decision-list">
+
+          <article class="decision-card">
+            <div class="decision-head">
+              <span class="qnum">Q15</span>
+              <h4>Public document links that never expire</h4>
+              <span class="decision-tag">Privacy</span>
+            </div>
+            <div class="decision-flow">
+              <div class="d-step"><span class="d-step-label">What happens today</span><p>No screen creates a public document link today. Existing links never expire and cannot be revoked. Some old links may have been seen outside the intended audience.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step attention"><span class="d-step-label">What needs attention</span><p>A permanent link can outlive its purpose and reach the wrong people. The business cannot switch it off.</p></div>
+              <div class="d-arrow" aria-hidden="true">→</div>
+              <div class="d-step decide"><span class="d-step-label">What you need to decide</span><p>(a) Add a “copy public link” action? (b) Invalidate the existing links? (c) Make new links expire or be revocable?</p></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="callout neutral mt-24">
+        <svg aria-hidden="true"><use href="#i-clock"></use></svg>
+        <div><strong>If you do nothing, today’s behaviour stays.</strong> The main defaults are: card payment stays off; cash is marked paid when the order is placed; manual stock corrections and transfers post nothing to the books; on-account orders stay “unpaid” after a payment; returns restock the newest batch even if it has expired; purchase VAT stays in stock cost. These are not recommendations — they are what happens without a decision.</div>
+      </div>
+
+      <div class="callout neutral mt-16">
+        <svg aria-hidden="true"><use href="#i-help"></use></svg>
+        <div><strong>Questions 10–14 are for your accountant or tax adviser.</strong> They are included here because they change what the business can promise, charge or legally document. You can answer them later; today’s behaviour stays until you decide.</div>
+      </div>
+
+      <details class="explain">
+        <summary>What happened to the other 103 engineering questions</summary>
+        <div class="explain-body">
+          <p>The Engineer notes contain 103 detailed questions grouped by area. They are about implementation and defaults, not owner-level policy. They are not repeated here as a questionnaire.</p>
+          <ul>
+            <li>Where an engineering question has a real business consequence — such as card payments, cash timing, refunds or access — that consequence appears in the relevant section or in the status board.</li>
+            <li>If nobody answers a detail question, today’s behaviour stays. The 15 questions on this page are the ones that need your decision.</li>
+            <li>The Engineer notes are evidence from a code and documentation review, not proof of what is live in production. The review snapshot is 23–24 November 2026.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- 09 — STATUS -->
+    <section class="guide-section" id="status" aria-labelledby="status-title">
+      <div class="section-head">
+        <div class="section-index">09</div>
+        <div>
+          <h2 id="status-title">What works, what doesn’t, and what the words mean</h2>
+          <p class="section-lede">A status board for the business, followed by a short visual glossary. “Built” is not the same as “available to customers”.</p>
+        </div>
+      </div>
+      <div class="callout warn">
+        <svg aria-hidden="true"><use href="#i-alert"></use></svg>
+        <div><strong>“Built” is not the same as “available”.</strong> Card payment is built but hidden. Public document links exist but no screen creates them. Product reviews were requested but never built. The status below separates these cases so the business does not promise something customers cannot use.</div>
+      </div>
+
+      <div class="status-board mt-16" aria-label="What works, what is switched off, what is missing, what needs fixing and what needs a decision">
+        <section class="status-col" aria-labelledby="works-title">
+          <div class="status-head"><svg aria-hidden="true"><use href="#i-check"></use></svg><h3 id="works-title">Works today</h3></div>
+          <ul>
+            <li>Guest shop: browse, cart, checkout and order tracking.</li>
+            <li>Cash-on-delivery orders and WhatsApp confirmation, when the business number and message templates are configured.</li>
+            <li>Staff orders for cash or on-account customers.</li>
+            <li>Five-step order flow, cancellation and stock return.</li>
+            <li>Batch, expiry, FIFO, stock locations and transfers.</li>
+            <li>Purchase orders, receiving, supplier balances and payments.</li>
+            <li>Recipes, production orders, receiving and close-out.</li>
+            <li>Automatic bookkeeping for sales, purchases, payments, production, returns, disposals and samples.</li>
+            <li>Six report screens and PDF documents.</li>
+            <li>Seven roles, approvals inbox, attendance and performance measures.</li>
+          </ul>
+        </section>
+
+        <section class="status-col switched" aria-labelledby="off-title">
+          <div class="status-head"><svg aria-hidden="true"><use href="#i-pause"></use></svg><h3 id="off-title">Switched off</h3></div>
+          <ul>
+            <li>Card payment through Paymob: built, hidden and never tested live.</li>
+            <li>Product reviews: requested, never built.</li>
+            <li>Public document links: no screen creates them; existing links cannot be cancelled.</li>
+            <li>Delivery zones, location-based fees and free-delivery thresholds.</li>
+            <li>Inventory value, turnover and stock-value totals.</li>
+            <li>A separate manufacturing login: production is done by an admin.</li>
+            <li>Email and SMS: WhatsApp only.</li>
+            <li>Courier integration and automatic tracking numbers.</li>
+          </ul>
+        </section>
+
+        <section class="status-col missing" aria-labelledby="missing-title">
+          <div class="status-head"><svg aria-hidden="true"><use href="#i-plus"></use></svg><h3 id="missing-title">Missing</h3></div>
+          <ul>
+            <li>A 24-hour return deadline that the system enforces.</li>
+            <li>A replacement or store-credit return path.</li>
+            <li>Refunds that include the customer’s VAT, delivery, discount and promo share.</li>
+            <li>Messages when an order is auto-cancelled, a return is approved or a refund settles.</li>
+            <li>A notification when a new approval request arrives; staff must check the inbox.</li>
+            <li>Backorders when a purchase order is under-received.</li>
+            <li>A customer statement PDF or shareable link.</li>
+            <li>A refund path for a negative customer balance.</li>
+            <li>A period close or lock in the books.</li>
+            <li>Arabic invoices and receipts.</li>
+            <li>Multi-factor sign-in and self-service password reset; an admin sets passwords.</li>
+          </ul>
+        </section>
+
+        <section class="status-col fix" aria-labelledby="fix-title">
+          <div class="status-head"><svg aria-hidden="true"><use href="#i-wrench"></use></svg><h3 id="fix-title">Needs fixing</h3></div>
+          <ul>
+            <li>Card checkout is unsafe to switch on: a customer can be charged with no order created, and some order totals can never be recorded as paid.</li>
+            <li>The website can show an item as available when it is reserved or out of stock; checkout then refuses it.</li>
+            <li>Cash is marked paid before collection; guest cash is never reconciled.</li>
+            <li>Some return paths can restock the same goods twice; refunds can exceed a discounted order total.</li>
+            <li>Cash refunds are not subtracted from expected cash, so the salesperson shows a shortage.</li>
+            <li>Manual stock corrections and transfers post no accounting entry.</li>
+            <li>Purchase VAT creates a gap between stock value and batch cost.</li>
+            <li>Customer payments do not update an order’s payment status.</li>
+            <li>Reports use different revenue definitions; website cash orders sit in the books but not in sales/KPI for 3 days.</li>
+            <li>The tax ID is never printed; staff details can appear on a public invoice.</li>
+            <li>Access is broad: many roles see all customers, stock and approval requests.</li>
+          </ul>
+        </section>
+
+        <section class="status-col decide" aria-labelledby="decide-title">
+          <div class="status-head"><svg aria-hidden="true"><use href="#i-help"></use></svg><h3 id="decide-title">Needs your decision</h3></div>
+          <ul>
+            <li><strong>Customer promises:</strong> returns, delivery and expired goods. <span class="t-muted">(3)</span></li>
+            <li><strong>Payments and money:</strong> card, cash timing, credit limits, promo codes, supplier payments and negative balances. <span class="t-muted">(6)</span></li>
+            <li><strong>Tax and legal:</strong> invoices, VAT, numbering and Arabic documents. <span class="t-muted">(5)</span></li>
+            <li><strong>Privacy and security:</strong> permanent public document links. <span class="t-muted">(1)</span></li>
+          </ul>
+          <a class="col-link" href="#decisions">Open the 15 decisions <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        </section>
+      </div>
+
+      <p class="small-note">Status reflects the System Review and Engineer notes at the 23–24 November 2026 snapshot. It is not a live test of today’s production system.</p>
+
+      <details class="explain">
+        <summary>About the 47 / 147 counts</summary>
+        <div class="explain-body">
+          <p>The current review table has <strong>47 features and 147 rules</strong> — 194 rows in total. A separate verification table in the Engineer notes records an older audit count of 45 features, 146 rules and 191 rows. This guide uses the current table. The difference is an audit-count discrepancy in the source documents, not a hidden set of features.</p>
+        </div>
+      </details>
+
+      <details class="explain">
+        <summary>More recorded issues, in plain language</summary>
+        <div class="explain-body">
+          <ul>
+            <li><strong>Deletion is permanent.</strong> Deleting a product or a price list cannot be undone; deleting a price list silently removes it from every customer or supplier using it.</li>
+            <li><strong>Low-stock flags can disagree.</strong> The batch report checks each batch, while the alert list adds all batches at a location, so one can say low while the other says fine.</li>
+            <li><strong>Selection lists are short.</strong> Most product, customer and supplier pickers show only the first 100 records and have no search, so the 101st record cannot be selected.</li>
+            <li><strong>The logo can be missing from PDFs.</strong> In the cloud-storage setup, documents print without the company logo.</li>
+            <li><strong>Address search can fail.</strong> The typed address and map pin still work; the search lookup may not.</li>
+            <li><strong>Aging reports can differ from the books.</strong> AR aging leaves out issued-but-unapplied credit notes, and AP aging leaves out manufacturers and purchase VAT.</li>
+            <li><strong>Drivers get no messages.</strong> Order updates go to the customer only; there is no driver acknowledgement or delivery-failure message.</li>
+          </ul>
+          </ul>
+        </div>
+      </details>
+
+      <h3 class="mt-32" style="font-family:var(--serif);font-size:30px;font-weight:600;margin-bottom:4px;">A small visual glossary</h3>
+      <p class="small-note" style="margin-bottom:14px;">The words the business uses, explained without technical language.</p>
+
+      <div class="glossary-grid">
+        <div class="glossary-card">
+          <span class="glossary-icon"><svg aria-hidden="true"><use href="#i-layers"></use></svg></span>
+          <div><h3>Batch</h3><p>One production lot with its own production date, expiry date and unit cost.</p></div>
+        </div>
+        <div class="glossary-card">
+          <span class="glossary-icon"><svg aria-hidden="true"><use href="#i-clock"></use></svg></span>
+          <div><h3>FIFO</h3><p>The oldest available stock is sold first. “First in, first out.”</p></div>
+        </div>
+        <div class="glossary-card">
+          <span class="glossary-icon"><svg aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+          <div><h3>Expiry date</h3><p>The last day a batch can be sold. A batch expiring today is already unsellable.</p></div>
+        </div>
+        <div class="glossary-card">
+          <span class="glossary-icon"><svg aria-hidden="true"><use href="#i-scale"></use></svg></span>
+          <div><h3>Credit limit</h3><p>The most a customer is allowed to owe at one time. A new customer starts at 0.</p></div>
+        </div>
+        <div class="glossary-card">
+          <span class="glossary-icon"><svg aria-hidden="true"><use href="#i-bank"></use></svg></span>
+          <div><h3>On-account</h3><p>The customer receives the goods now and pays later against their account.</p></div>
+        </div>
+        <div class="glossary-card">
+          <span class="glossary-icon"><svg aria-hidden="true"><use href="#i-receipt"></use></svg></span>
+          <div><h3>Credit note</h3><p>A document that reduces what an on-account customer owes. Not a cash refund.</p></div>
+        </div>
+        <div class="glossary-card">
+          <span class="glossary-icon"><svg aria-hidden="true"><use href="#i-doc"></use></svg></span>
+          <div><h3>Statement</h3><p>A list of everything charged and paid, with a running balance.</p></div>
+        </div>
+        <div class="glossary-card">
+          <span class="glossary-icon"><svg aria-hidden="true"><use href="#i-percent"></use></svg></span>
+          <div><h3>VAT</h3><p>Sales tax: 14% on merchandise. Delivery is outside the VAT base. Promo codes reduce the total after VAT.</p></div>
+        </div>
+        <div class="glossary-card">
+          <span class="glossary-icon"><svg aria-hidden="true"><use href="#i-book"></use></svg></span>
+          <div><h3>Journal / books</h3><p>One balanced record of money moving between accounts. Entries are added, never edited.</p></div>
+        </div>
+        <div class="glossary-card">
+          <span class="glossary-icon"><svg aria-hidden="true"><use href="#i-coins"></use></svg></span>
+          <div><h3>Cost of goods sold</h3><p>What the stock you sold originally cost you — not what you sold it for.</p></div>
+        </div>
+        <div class="glossary-card">
+          <span class="glossary-icon"><svg aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <div><h3>Close-out</h3><p>Finishing a production order: posting its costs, updating payables and closing it.</p></div>
+        </div>
+        <div class="glossary-card">
+          <span class="glossary-icon"><svg aria-hidden="true"><use href="#i-box"></use></svg></span>
+          <div><h3>Reservation</h3><p>Stock set aside for an unpaid card order so it cannot be sold twice.</p></div>
+        </div>
+        <div class="glossary-card">
+          <span class="glossary-icon"><svg aria-hidden="true"><use href="#i-truck"></use></svg></span>
+          <div><h3>Trunk stock</h3><p>Stock a salesperson carries in the car. It is goods in trust, not a sale.</p></div>
+        </div>
+        <div class="glossary-card">
+          <span class="glossary-icon"><svg aria-hidden="true"><use href="#i-chart"></use></svg></span>
+          <div><h3>AR / AP aging</h3><p>Who owes you, and what you owe, grouped by how late the amount is.</p></div>
+        </div>
+        <div class="glossary-card">
+          <span class="glossary-icon"><svg aria-hidden="true"><use href="#i-tag"></use></svg></span>
+          <div><h3>Price list</h3><p>A set of prices for a customer or supplier. The price is copied onto the order, so later changes do not rewrite history.</p></div>
+        </div>
+        <div class="glossary-card">
+          <span class="glossary-icon"><svg aria-hidden="true"><use href="#i-scale"></use></svg></span>
+          <div><h3>Trial balance</h3><p>A list of every account balance. It is the check that the books balance.</p></div>
+        </div>
+      </div>
+
+      <details class="explain">
+        <summary>How to use the status board</summary>
+        <div class="explain-body">
+          <p>Read the five columns from left to right:</p>
+          <ul>
+            <li><strong>Works today</strong> — available and used in the current system.</li>
+            <li><strong>Switched off</strong> — exists but is hidden, not built, or not available to customers.</li>
+            <li><strong>Missing</strong> — a capability the business may expect but the system does not provide.</li>
+            <li><strong>Needs fixing</strong> — a real defect with a business consequence. Some are known and recorded; none should be read as a live incident report.</li>
+            <li><strong>Needs your decision</strong> — a policy choice. The details are in the previous section.</li>
+          </ul>
+          <p>The guide deliberately leaves out technical evidence, account codes, internal names and security details. It is written for business decisions, not for engineering review.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <span class="footer-mark"><svg aria-hidden="true"><use href="#i-anchor"></use></svg>Ahoy Sauce Company</span>
+        <p><strong>Visual business guide.</strong> Prepared from the System Review and Engineer notes, reviewed 23–24 November 2026; decision columns checked 27 November 2026. This is a description of the documented system, not a live test of production.</p>
+        <p>No customer, employee or supplier personal information, credentials, internal identifiers or source documents are published here.</p>
+      </div>
+      <div class="footer-right">
+        <p><strong>How to use it</strong><br>Read the diagram first. Open “Read the diagram in words” only when you want the supporting explanation.</p>
+        <p><a href="#top">Back to the top</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="Back to top">
+    <svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
